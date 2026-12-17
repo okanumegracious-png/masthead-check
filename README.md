@@ -40,7 +40,7 @@ LICENSE                    MIT
 
 ## Viewing it
 
-Live: <https://okanumegracious-png.github.io/masthead-check/>
+Live: <https://masthead-check.netlify.app/>
 
 Locally, open `index.html` in a browser, or serve the folder for a faithful test (fonts and relative paths):
 
