@@ -9,9 +9,9 @@
     });
   });
 
-  // Mobile nav: <button data-nav-toggle aria-controls="nav-menu">
+  // Mobile nav: <button data-nav-toggle aria-controls="mobile-menu">
   var toggle = document.querySelector("[data-nav-toggle]");
-  var menu = document.getElementById("nav-menu");
+  var menu = toggle ? document.getElementById(toggle.getAttribute("aria-controls")) : null;
   if (toggle && menu) {
     toggle.addEventListener("click", function () {
       var open = menu.getAttribute("data-open") === "true";
