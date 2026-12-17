@@ -1,0 +1,157 @@
+{
+  "report": {
+    "id": "MC-2026-015",
+    "agency": "National Identity Management Commission (NIMC)",
+    "url": "https://nimc.gov.ng/",
+    "page": "Homepage",
+    "date": "2026-12-17",
+    "run_at_utc": "2026-12-17T04:46:52Z",
+    "methodology": "1.0",
+    "synthetic": false,
+    "right_of_reply": "open - published from public pages after the run; NIMC has not reviewed this report",
+    "robots": {
+      "url": "https://nimc.gov.ng/robots.txt",
+      "fetched_at_utc": "2026-12-17T04:46:29Z",
+      "status": 200,
+      "rule": "User-agent: * / Allow: /",
+      "allowed": true
+    }
+  },
+  "tools": {
+    "lighthouse": "13.9.0",
+    "accessibility_engine": "axe-core bundled in the Lighthouse accessibility category",
+    "form_factor": "mobile",
+    "user_agent": "MastheadCheck/1.0 (+https://okanumegracious-png.github.io/masthead-check/methodology.html) Chrome/136 Mobile",
+    "throttling": {
+      "profile": "Lighthouse mobile Regular 3G, simulated",
+      "rtt_ms": 300,
+      "request_latency_ms": 1125,
+      "throughput_kbps": 400,
+      "download_throughput_kbps": 360,
+      "upload_throughput_kbps": 400,
+      "cpu_slowdown": 2
+    },
+    "manual_checks": "live-browser DOM inspection: form labels, skip link, images and alt attributes, headings, lang, masthead position, computed fonts and NDS markers",
+    "note": "One run. A first trace on Lighthouse's default Slow 4G profile (150 ms RTT, 1,638 Kbps, 4x CPU) measured LCP 2.33 s; the Regular 3G trace is the one reported because it matches the published check."
+  },
+  "rules": [
+    {
+      "rule": "accessibility",
+      "outcome": "fail",
+      "lighthouse_score": 0.85,
+      "axe_violations": {
+        "button-name": 17,
+        "color-contrast": 10,
+        "target-size": 16
+      },
+      "automated_passes": ["heading-order", "image-alt", "label", "link-name", "document-title", "html-has-lang", "meta-viewport"],
+      "best_practice": {
+        "unsized-images": 15
+      },
+      "contrast_examples": [
+        "#108A00 on #F9F9F9 = 4.28:1 (needs 4.5:1)",
+        "#108A00 on #F7F7F7 = 4.2:1",
+        "#108A00 on #EEFAE7 = 4.17:1",
+        "#6A7282 on #EEFAE7 = 4.48:1 (seven 12 px captions)"
+      ],
+      "target_size": "16 targets below 24 px, including 8x8 px carousel dots",
+      "manual": {
+        "form_controls": 8,
+        "controls_with_accessible_name": 2,
+        "search_field_labelled": false,
+        "search_field_note": "visible search input relies on placeholder text only; no label, aria-label or title",
+        "hidden_helper_note": "five unnamed inputs belong to the hidden Google Translate widget; the language picker has aria-label but no visible label",
+        "skip_link": "missing",
+        "images": 35,
+        "images_missing_alt": 0,
+        "lang": "en"
+      }
+    },
+    {
+      "rule": "page_weight",
+      "outcome": "fail",
+      "total_kib": 10923,
+      "total_bytes": 11185645,
+      "threshold_kb": 700,
+      "ratio": 15.6,
+      "requests": 137,
+      "by_type_kb": {
+        "images": 6960,
+        "javascript": 2874,
+        "media": 436,
+        "stylesheet": 246,
+        "fonts": 160,
+        "document": 134,
+        "xhr": 110,
+        "other": 3
+      },
+      "heaviest": [
+        "latest-from-nimc PNG - 968 KB",
+        "mandate WebP - 914 KB",
+        "02 JPG - 702 KB",
+        "01 JPG - 585 KB",
+        "YouTube player script - 578 KB (twice)",
+        "04 JPG - 442 KB",
+        "contact-01 JPEG - 436 KB"
+      ]
+    },
+    {
+      "rule": "speed",
+      "outcome": "fail",
+      "profile": "Lighthouse mobile Regular 3G, simulated",
+      "lighthouse_performance": 0.34,
+      "lcp_s": 5.52,
+      "fcp_s": 5.52,
+      "cls": 0.217,
+      "tbt_ms": 590,
+      "speed_index_s": 26.9,
+      "tti_s": 140.1,
+      "field_data": "not measured"
+    },
+    {
+      "rule": "masthead",
+      "outcome": "fail",
+      "official_masthead_at_top": false,
+      "header_logo": true,
+      "coat_of_arms": "present in the footer only, about 5,928 px below the top of the page",
+      "https": true,
+      "gov_ng": true
+    },
+    {
+      "rule": "nds_adoption",
+      "outcome": "fail",
+      "inter": false,
+      "detected_fonts": ["Instrument Sans", "Arial", "Google Sans"],
+      "nds_classes": 0,
+      "nds_assets": 0,
+      "note": "Baseline reading. No NDS classes, tokens, assets or Inter in the delivered markup; the NDS was launched in December 2026."
+    },
+    {
+      "rule": "content",
+      "outcome": "warn",
+      "title": "NIMC - National Identity Management Commission",
+      "meta_description": true,
+      "h1_count": 1,
+      "h1": "Empowering Individuals through Secure Identity, Driving National Progress",
+      "heading_order_violations": 0,
+      "readability": "not scored - continuous prose sample is under 150 words and mixed with news headlines",
+      "flags": [
+        "all-caps press ticker opens the page",
+        "headline-heavy opening; continuous prose is sparse"
+      ]
+    }
+  ],
+  "verdict": {
+    "pass": 0,
+    "warn": 1,
+    "fail": 5,
+    "skip": 0
+  },
+  "fixes": [
+    { "rank": 1, "title": "Name every carousel control", "impact": "high", "effort": "low", "rules": ["accessibility"], "owner": "ict" },
+    { "rank": 2, "title": "Put the official masthead at the top", "impact": "high", "effort": "low", "rules": ["masthead"], "owner": "ict-design" },
+    { "rank": 3, "title": "Cut the 7 MB image payload", "impact": "high", "effort": "medium", "rules": ["page_weight", "speed"], "owner": "ict" },
+    { "rank": 4, "title": "Label the search field and add a skip link", "impact": "high", "effort": "low", "rules": ["accessibility", "nds_adoption"], "owner": "ict-design" },
+    { "rank": 5, "title": "Fix the green and grey contrast tokens and size images", "impact": "medium", "effort": "low", "rules": ["accessibility", "speed"], "owner": "design-ict" }
+  ]
+}

@@ -23,7 +23,7 @@ An independent, open-source scorecard that tests public Nigerian government webs
 
 ## Positioning
 
-Permissionless: it reads only public pages - no logins, no private data, no vulnerability scanning, no government access, no WordPress key, no procurement. It shares an agency's report with that agency before publishing anything, and it is permanently independent of NITDA and the NDS team.
+Permissionless: it reads only public pages - no logins, no private data, no vulnerability scanning, no government access, no WordPress key, no procurement. Standard practice is to share an agency's report with that agency and open a right of reply before publishing; where a report is published from public pages first, the cover says so and the reply stays open. It is permanently independent of NITDA and the NDS team.
 
 ## Operating Context
 
@@ -35,7 +35,7 @@ Ops loop: intake form -> audit runbook -> two-person QA -> delivery -> 30/60/90 
 - Read-only, one page per site per run, respects robots.txt and rate limits, identifies itself.
 - Data is JSON in the repo; no database. Automation via GitHub Actions.
 - Roadmap: v1 (~2 weeks) 3 sites + scorecard + fix pack; v2 (~6 weeks) 10 sites + aggregate dashboard + one generic "apply for a service" workflow prototype in NDS components + content-operations playbook.
-- No backend exists in this static build; audit data shown in demo pages is synthetic and must be labelled as such.
+- No backend exists in this static build; the aggregate dashboard remains synthetic demo data and must stay labelled as such. The sample scorecard holds the first real audit (MC-2026-015, NIMC homepage, 17 December 2026).
 
 ## Brand Commitments
 
@@ -49,8 +49,9 @@ Ops loop: intake form -> audit runbook -> two-person QA -> delivery -> 30/60/90 
 
 - The concept brief (this request).
 - Inter woff2 files in ../assets/.
-- No real audit results, agency reports, testimonials or benchmarks exist yet. Demo data must be authored at full fidelity and labelled synthetic.
-- This build's confirmed scope: the full public site (landing, sample scorecard, fix pack, aggregate dashboard, methodology/changelog); the landing offers both primary actions side by side; the demo scorecard uses a real named agency with clearly synthetic, labelled data.
+- One real audit exists: MC-2026-015, NIMC homepage, run 17 December 2026 (`data/audits/nimc-2026-12-17.json`), with the agency's right of reply open. Its report is the sample scorecard.
+- The aggregate dashboard (ten sites) is synthetic demo data and must stay labelled synthetic. No other audit results, agency responses, testimonials or field benchmarks exist yet.
+- This build's confirmed scope: the full public site (landing, sample scorecard, fix pack, aggregate dashboard, methodology/changelog); the landing offers both primary actions side by side; the sample scorecard is a real audit of a named agency's public homepage, with a plain cover note on review status and right of reply; the dashboard is synthetic and labelled.
 
 ## Product Principles
 

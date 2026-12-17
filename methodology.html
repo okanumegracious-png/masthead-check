@@ -28,7 +28,7 @@
   <div class="wrap">
     <span><strong>Independent</strong> · not affiliated with NITDA or the NDS team</span>
     <div class="tb-right">
-      <span>Methodology v0.9</span>
+      <span>Methodology v1.0</span>
       <a href="#changelog">Changelog</a>
     </div>
   </div>
@@ -74,8 +74,8 @@
       <h1>The method, in public.</h1>
       <p class="lede">Every check, every limit, every change - versioned. If you cannot re-run it, we should not claim it.</p>
       <div class="head-meta">
-        <span class="chip chip--outline">Version v0.9</span>
-        <span class="chip chip--outline">16 December 2026</span>
+        <span class="chip chip--outline">Version v1.0</span>
+        <span class="chip chip--outline">17 December 2026</span>
         <span class="chip chip--outline">Open source · MIT</span>
         <a class="chip chip--accent" href="#changelog">Public changelog ↓</a>
       </div>
@@ -101,12 +101,12 @@
 
           <section id="run">
             <h2>1 · The run</h2>
-            <p>One run checks <strong>one public page per site</strong>. The engine is Playwright driving a mobile viewport, with axe-core for automated accessibility and Lighthouse CI for the speed trace. The URL is fetched the way any visitor would fetch it: no login, no key, no private endpoint.</p>
+            <p>One run checks <strong>one public page per site</strong>. Lighthouse drives headless Chrome with a mobile viewport: its accessibility category runs axe-core for automated findings, and its performance trace measures the speed check. A live DOM inspection adds the manual checks for labels, skip link, masthead position, fonts and NDS markers. The URL is fetched the way any visitor would fetch it: no login, no key, no private endpoint.</p>
             <ul>
               <li>robots.txt is fetched and respected; disallowed pages are not checked.</li>
               <li>Requests identify themselves as Masthead Check and follow rate limits and <code>Retry-After</code>.</li>
               <li>Results are stored as JSON files in the repository. There is no database.</li>
-              <li>Runs are automated with GitHub Actions; every report carries its run date and methodology version.</li>
+              <li>Every report carries its run date and time, the exact tool versions, the throttling profile and the methodology version.</li>
             </ul>
             <p>The six checks are: Accessibility, Page weight, Speed, Masthead, NDS adoption and Content. They map to the NDS's published rules - but this is an independent reading of those rules, not an official NDS assessment.</p>
           </section>
@@ -131,7 +131,7 @@
             <h3>The lines</h3>
             <ul>
               <li><strong>Page weight:</strong> total transfer must stay under <strong>700 KB</strong>.</li>
-              <li><strong>Speed:</strong> LCP ≤ 2.5 s passes, 2.5-4 s needs attention, over 4 s fails - lab trace, mobile 3G, one run.</li>
+              <li><strong>Speed:</strong> LCP ≤ 2.5 s passes, 2.5-4 s needs attention, over 4 s fails - one lab trace on mobile, simulated Regular 3G (400 Kbps, 360 Kbps down, 300 ms RTT, 2&times; CPU slowdown). A passing LCP with failing stability metrics (CLS over 0.1) is marked Needs attention, not Pass. The profile is recorded with every result.</li>
               <li><strong>Masthead:</strong> official banner present, HTTPS valid, .gov.ng domain.</li>
             </ul>
           </section>
@@ -154,8 +154,8 @@
 
           <section id="reply">
             <h2>4 · Right of reply</h2>
-            <p>Before anything is published, the agency receives its own report and fix pack. It has the chance to correct facts, point to work in progress, or answer any finding. Its response is published alongside the report, in its own words, unedited but attributed.</p>
-            <p>Nothing about an agency is published until that window closes - the report is not a gotcha.</p>
+            <p>Our standard is to send the agency its own report and fix pack before publishing, so it can correct facts, point to work in progress, or answer any finding. Its response is published alongside the report, in its own words, unedited but attributed.</p>
+            <p>Where a run is published from public pages before that window has run - as with the first real report, MC-2026-015 on NIMC's homepage - the report says so on its cover, and the agency's right of reply stays open. A response received later is added beside the report and the revision is logged in the changelog below.</p>
           </section>
 
           <section id="corrections">
@@ -174,7 +174,17 @@
 
             <div class="changelog" style="margin-top:22px">
               <div class="change change--current">
-                <div class="change-head"><b>v0.9</b><span>16 December 2026 · current</span></div>
+                <div class="change-head"><b>v1.0</b><span>17 December 2026 · current</span></div>
+                <ul>
+                  <li>First real report published: MC-2026-015, NIMC homepage (nimc.gov.ng), one public page. Earlier reports were synthetic demonstration data and remain labelled as such.</li>
+                  <li>Speed check run on a mobile simulated Regular 3G profile (400 Kbps, 360 Kbps down, 300 ms RTT, 2&times; CPU slowdown); the exact profile is now recorded with every result.</li>
+                  <li>LCP over 4 s fails; a passing LCP with CLS over 0.1 is marked Needs attention, not Pass.</li>
+                  <li>Right of reply updated: if a report is published from public pages before the agency replies, the cover says so and the reply stays open.</li>
+                  <li>Readability is not scored where the continuous-prose sample is too small or mixed with headlines; the report says so instead.</li>
+                </ul>
+              </div>
+              <div class="change">
+                <div class="change-head"><b>v0.9</b><span>16 December 2026</span></div>
                 <ul>
                   <li>NDS adoption markers detected at four layers: Inter, tokens, classes, components.</li>
                   <li>"Not run" separated from "Fail" in every report and in the dashboard.</li>
@@ -258,14 +268,13 @@
         <ul>
           <li><a href="mailto:okanumegracious@gmail.com">okanumegracious@gmail.com</a></li>
           <li><a href="mailto:okanumegracious@gmail.com">Corrections</a></li>
-          <li><a href="#">GitHub repository</a></li>
-          <li><a href="#">Press kit</a></li>
+          <li><a href="https://github.com/okanumegracious-png/masthead-check">GitHub repository</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
       <span class="indep-line">Independent · not affiliated with NITDA or the NDS team · built by thatguygracious</span>
-      <span>© 2026 Masthead Check · MIT · Methodology v0.9</span>
+      <span>© 2026 Masthead Check · MIT · Methodology v1.0</span>
     </div>
   </div>
 </footer>
