@@ -1,0 +1,86 @@
+name: Audit a requested website
+
+# No server needed: an issue (or a manual run) triggers the check, the result
+# is committed to data/checks/, and the issue gets the result link.
+
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Public URL to audit
+        required: true
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: audit-${{ github.event.issue.number || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    if: >-
+      (github.event_name == 'workflow_dispatch' && inputs.url != '') ||
+      (github.event_name == 'issues' && startsWith(github.event.issue.title, 'Audit request:'))
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run the NDS check
+        id: audit
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          REQUESTED_URL: ${{ inputs.url }}
+        run: node scripts/audit-issue.js
+
+      - name: Commit the result
+        run: |
+          git config user.name "masthead-check-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/checks
+          if git diff --cached --quiet; then echo "Nothing to commit"; exit 0; fi
+          git commit -m "audit: ${{ steps.audit.outputs.url }}"
+          git pull --rebase origin main
+          git push
+
+      - name: Reply on the issue
+        if: github.event_name == 'issues'
+        uses: actions/github-script@v7
+        env:
+          SLUG: ${{ steps.audit.outputs.slug }}
+          OVERALL: ${{ steps.audit.outputs.overall }}
+        with:
+          script: |
+            const slug = process.env.SLUG;
+            const overall = process.env.OVERALL;
+            const link = "https://okanumegracious-png.github.io/masthead-check/check.html?site=" + encodeURIComponent(slug);
+            const body = [
+              "### NDS check finished: " + overall,
+              "",
+              "Result page: " + link,
+              "",
+              "The JSON is committed at `data/checks/" + slug + ".json`.",
+              "This is the quick markup check - accessibility, speed and full page weight are the full audit.",
+            ].join("\n");
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body,
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: "closed",
+            });

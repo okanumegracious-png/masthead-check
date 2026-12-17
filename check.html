@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Check a website - Masthead Check</title>
+<meta name="description" content="Paste a public Nigerian website address and read the NDS adoption check. The audit runs on GitHub Actions and the result is published from the repository." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Masthead Check" />
+<meta property="og:title" content="Check a website - Masthead Check" />
+<meta property="og:description" content="Paste a public Nigerian website address and read the NDS adoption check." />
+<meta property="og:url" content="https://okanumegracious-png.github.io/masthead-check/check.html" />
+<meta property="og:image" content="https://okanumegracious-png.github.io/masthead-check/assets/img/og-card.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://okanumegracious-png.github.io/masthead-check/assets/img/og-card.png" />
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+<link rel="stylesheet" href="assets/css/site.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <div class="wrap">
+    <span><strong>Independent</strong> · not affiliated with NITDA or the NDS team</span>
+    <div class="tb-right">
+      <span>Methodology v0.9</span>
+      <a href="methodology.html#changelog">Changelog</a>
+    </div>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <rect class="bm-bg" width="32" height="32" rx="8"/>
+        <rect class="bm-bar" x="7" y="8" width="18" height="3.2" rx="1.6"/>
+        <path class="bm-check" d="M9.5 19.6l4 4L22.6 14"/>
+      </svg>
+      <span class="brand-word">Masthead <em>Check</em></span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="index.html#what">What we check</a></li>
+        <li><a href="scorecard.html">Scorecard</a></li>
+        <li><a href="fixpack.html">Fix pack</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="methodology.html">Methodology</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--primary btn--sm nav-cta" href="index.html#intake">Request an audit</a>
+    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+  </div>
+  <div class="nav-mobile" id="mobile-menu">
+    <ul>
+      <li><a href="index.html#what">What we check</a></li>
+      <li><a href="scorecard.html">Scorecard</a></li>
+      <li><a href="fixpack.html">Fix pack</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="methodology.html">Methodology</a></li>
+      <li><a href="index.html#intake">Request an audit</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <h1>Check a website</h1>
+      <p class="lede">Paste a public address. On this host the audit runs on GitHub Actions - the result is committed to the repository and this page reads it back. No server of ours is involved.</p>
+      <div class="head-meta">
+        <span class="chip chip--outline">One public page per check</span>
+        <span class="chip chip--outline">Respects robots.txt</span>
+        <span class="chip chip--outline">Inter, tokens, classes, components</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section section--tight">
+    <div class="wrap" style="max-width:880px">
+
+      <article class="notice notice--wide" data-check data-api="/api/check" data-repo="okanumegracious-png/masthead-check">
+        <div class="notice-head">
+          <span class="notice-no">Live check · NDS adoption</span>
+          <span class="stamp" aria-hidden="true">Try it</span>
+        </div>
+
+        <form class="check-form" novalidate>
+          <label class="check-label" for="check-url">Public website URL</label>
+          <p class="check-hint" id="check-hint">For example education.gov.ng. One page, no login needed.</p>
+          <div class="check-row">
+            <input class="check-input" id="check-url" name="url" type="url" inputmode="url" autocomplete="url" spellcheck="false" placeholder="https://agency.gov.ng" aria-describedby="check-hint check-error" required />
+            <button class="btn btn--primary check-submit" type="submit">
+              Check NDS adoption
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </button>
+          </div>
+          <p class="check-error" id="check-error" hidden></p>
+        </form>
+
+        <div class="check-result" id="check-result" role="status" aria-live="polite" hidden></div>
+
+        <p class="small check-note">A quick markup check, not the full audit: no JavaScript is run, and accessibility, speed and full page weight are not measured here. That is the <a href="scorecard.html">one-page scorecard</a>.</p>
+      </article>
+
+      <article class="notice notice--wide" style="margin-top:28px">
+        <div class="notice-head">
+          <span class="notice-no">Recently checked</span>
+          <a class="chip chip--outline" href="index.html">Back to the notices</a>
+        </div>
+        <ul class="plain-list" id="recent">
+          <li>No published checks yet - the first audit will appear here.</li>
+        </ul>
+      </article>
+
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="brand" href="index.html">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <rect class="bm-bg" width="32" height="32" rx="8"/>
+            <rect class="bm-bar" x="7" y="8" width="18" height="3.2" rx="1.6"/>
+            <path class="bm-check" d="M9.5 19.6l4 4L22.6 14"/>
+          </svg>
+          <span class="brand-word">Masthead <em>Check</em></span>
+        </a>
+        <p>An independent, open-source scorecard for Nigerian public websites. Inter plus one accent. No coat of arms, no official masthead.</p>
+      </div>
+      <div>
+        <h4>The product</h4>
+        <ul>
+          <li><a href="index.html#what">What we check</a></li>
+          <li><a href="scorecard.html">Sample scorecard</a></li>
+          <li><a href="fixpack.html">Fix pack</a></li>
+          <li><a href="dashboard.html">Aggregate dashboard</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>The project</h4>
+        <ul>
+          <li><a href="methodology.html">Methodology</a></li>
+          <li><a href="methodology.html#changelog">Changelog</a></li>
+          <li><a href="index.html#roadmap">Roadmap</a></li>
+          <li><a href="index.html#intake">Request an audit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:okanumegracious@gmail.com">okanumegracious@gmail.com</a></li>
+          <li><a href="https://github.com/okanumegracious-png/masthead-check">GitHub repository</a></li>
+          <li><a href="check.html">Check a website</a></li>
+          <li><a href="#">Press kit</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="indep-line">Independent · not affiliated with NITDA or the NDS team · built by thatguygracious</span>
+      <span>© 2026 Masthead Check · MIT · Methodology v0.9</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/check-render.js" defer></script>
+<script src="assets/js/check.js" defer></script>
+<script>
+  // Result page: ?site=<slug> reads the JSON the audit workflow committed.
+  (function () {
+    "use strict";
+    var params = new URLSearchParams(window.location.search);
+    var site = params.get("site");
+    var resultEl = document.getElementById("check-result");
+    var input = document.getElementById("check-url");
+    var recentEl = document.getElementById("recent");
+
+    function fetchJson(url) {
+      return fetch(url, { cache: "no-store" }).then(function (response) {
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        return response.json();
+      });
+    }
+
+    if (site) {
+      var attempts = 0;
+      (function load() {
+        fetchJson("data/checks/" + encodeURIComponent(site) + ".json")
+          .then(function (json) {
+            if (input && (json.finalUrl || json.url)) input.value = json.finalUrl || json.url;
+            if (json.error) {
+              window.MastheadCheck.renderError(resultEl, json.error.message + " (" + json.error.code + ")");
+            } else {
+              window.MastheadCheck.renderResult(resultEl, json, { scroll: false });
+            }
+          })
+          .catch(function () {
+            attempts += 1;
+            if (attempts === 1) {
+              resultEl.hidden = false;
+              resultEl.innerHTML = '<p class="check-loading"><span class="check-spinner" aria-hidden="true"></span>Waiting for the audit of <span class="mono">' + window.MastheadCheck.escapeHtml(site) + "</span> - this page checks again every 10 seconds.</p>";
+            }
+            if (attempts < 8) setTimeout(load, 10000);
+            else window.MastheadCheck.renderError(resultEl, "No published result yet for " + site + ". If you just queued it, the audit may still be running - reload in a minute.");
+          });
+      })();
+    }
+
+    fetchJson("data/checks/index.json")
+      .then(function (entries) {
+        if (!Array.isArray(entries) || !entries.length) return;
+        recentEl.innerHTML = entries
+          .slice(0, 8)
+          .map(function (entry) {
+            var tone = entry.overall === "pass" ? "rag--pass" : entry.overall === "partial" ? "rag--warn" : entry.overall === "error" ? "rag--skip" : "rag--fail";
+            return '<li><a href="check.html?site=' + encodeURIComponent(entry.slug) + '">' + window.MastheadCheck.escapeHtml(entry.url || entry.slug) + "</a> <span class=\"rag " + tone + "\">" + window.MastheadCheck.escapeHtml(entry.overall || "checked") + "</span></li>";
+          })
+          .join("");
+      })
+      .catch(function () {
+        /* No index yet - the placeholder stays. */
+      });
+  })();
+</script>
+</body>
+</html>
