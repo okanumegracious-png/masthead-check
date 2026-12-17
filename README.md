@@ -7,7 +7,7 @@ An independent, open-source scorecard that tests public Nigerian government webs
 > Independent · not affiliated with NITDA or the NDS team.
 
 - **Live site:** <https://okanumegracious-png.github.io/masthead-check/>
-- **Built by:** [thatguygracious](https://github.com/okanumegracious-png)
+- **Built by:** [thatguygracious](https://github.com/okanumegracious-png) · <okanumegracious@gmail.com>
 
 ---
 
