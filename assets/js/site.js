@@ -50,3 +50,46 @@
     });
   });
 })();
+
+
+/* Scroll reveal: CSS owns the animation; IntersectionObserver triggers it.
+   Unsupported browsers and reduced-motion users see all content immediately. */
+(function () {
+  "use strict";
+
+  if (
+    !("IntersectionObserver" in window) ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    return;
+  }
+
+  var selectors = [
+    "main > .page-head",
+    "main > .section",
+    "main > .wall-section",
+    "main > .wall",
+    "main > section",
+    ".report-section",
+    ".dash-section"
+  ].join(",");
+
+  var items = document.querySelectorAll(selectors);
+  if (!items.length) return;
+
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-revealed");
+      observer.unobserve(entry.target);
+    });
+  }, {
+    threshold: 0.08,
+    rootMargin: "0px 0px -6% 0px"
+  });
+
+  items.forEach(function (item) {
+    item.classList.add("reveal-item");
+    observer.observe(item);
+  });
+})();
