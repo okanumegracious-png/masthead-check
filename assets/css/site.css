@@ -3231,17 +3231,10 @@ table.data,
 
 
 /* ---------- Masthead Check scroll reveal ---------- */
-/* Native scroll-driven animation: content remains visible in browsers that
-   do not support view timelines, so this enhancement never hides the page. */
+/* Native scroll-driven reveal. Unsupported browsers keep all content visible. */
 @keyframes masthead-scroll-reveal {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 22px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
+  from { opacity: 0; transform: translate3d(0, 22px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 @supports (animation-timeline: view()) {
@@ -3253,17 +3246,7 @@ table.data,
     .section > .wrap > .report,
     .section > .wrap > .layout-side,
     .section > .wrap > .page-head,
-    .section > .wrap > .prose,
-    .section > .wrap > .report-toolbar,
-  .section > .wrap > .report,
-  .section > .wrap > .layout-side,
-  .section > .wrap > .page-head,
-  .section > .wrap > .prose,
-  main:not(.wall-page main) > .section,
-    main:not(.wall-page main) > .report-toolbar,
-    main:not(.wall-page main) > .report,
-    main:not(.wall-page main) > .layout-side,
-    main:not(.wall-page main) > .page-head {
+    .section > .wrap > .prose {
       animation-name: masthead-scroll-reveal;
       animation-duration: 1ms;
       animation-timing-function: ease-out;
@@ -3278,11 +3261,11 @@ table.data,
   .hero-wall > .wrap > *,
   .wall-section > .wrap > *,
   .wall-floor,
-  main:not(.wall-page main) > .section,
-  main:not(.wall-page main) > .report-toolbar,
-  main:not(.wall-page main) > .report,
-  main:not(.wall-page main) > .layout-side,
-  main:not(.wall-page main) > .page-head {
+  .section > .wrap > .report-toolbar,
+  .section > .wrap > .report,
+  .section > .wrap > .layout-side,
+  .section > .wrap > .page-head,
+  .section > .wrap > .prose {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
