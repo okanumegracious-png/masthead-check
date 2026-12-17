@@ -6,6 +6,9 @@ An independent, open-source scorecard that tests public Nigerian government webs
 
 > Independent · not affiliated with NITDA or the NDS team.
 
+- **Live site:** <https://okanumegracious-png.github.io/masthead-check/>
+- **Built by:** [thatguygracious](https://github.com/okanumegracious-png)
+
 ---
 
 ## What is in this repo
@@ -23,24 +26,33 @@ A complete, static site (HTML + CSS + a small JS helper) for the Masthead Check 
 Supporting files:
 
 ```
-assets/css/site.css     Design system and page styles (print CSS included)
-assets/js/site.js       Print button, mobile nav, copy-code buttons
-assets/fonts/           Inter woff2 (400/500/600), self-hosted
-assets/icons/           Favicon
-PRODUCT.md              Product truth (from the brief)
-DESIGN.md               The visual system, tokens and rules
-data/                   Reserved for the audit JSON the real engine will emit
+assets/css/site.css        Design system and page styles (print CSS included)
+assets/js/site.js          Print button, mobile nav, copy-code buttons
+assets/fonts/              Inter woff2 (400/500/600), self-hosted
+assets/icons/              Favicon
+data/sample-audit.json     The audit JSON format, filled with labelled synthetic demo data
+PRODUCT.md                 Product truth (from the brief)
+DESIGN.md                  The visual system, tokens and rules
+.github/workflows/pages.yml  Deploys the site to GitHub Pages on every push to main
+LICENSE                    MIT
 ```
 
 ## Viewing it
 
-Open `index.html` directly in a browser, or serve the folder:
+Live: <https://okanumegracious-png.github.io/masthead-check/>
+
+Locally, open `index.html` in a browser, or serve the folder for a faithful test (fonts and relative paths):
 
 ```sh
 npx serve .
 ```
 
 The scorecard is print-ready: use **Print / save PDF** on the page for an A4 PDF.
+
+## Deploying
+
+Every push to `main` deploys the site with GitHub Actions. Pages must be enabled once:
+**Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
 ## Demo data
 
@@ -65,4 +77,4 @@ The visual system is documented in `DESIGN.md`: a Public Notice Wall world for t
 
 ## License
 
-MIT. Inter is licensed under the SIL Open Font License.
+MIT - see `LICENSE`. Inter is licensed under the SIL Open Font License.
