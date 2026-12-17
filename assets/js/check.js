@@ -15,6 +15,9 @@
   var errorEl = section.querySelector("#check-error");
   var resultEl = section.querySelector("#check-result");
   var endpoint = section.getAttribute("data-api") || "";
+  var localEndpoint = section.getAttribute("data-api-local");
+  var isLocal = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+  if (isLocal && localEndpoint) endpoint = localEndpoint;
   var repo = section.getAttribute("data-repo") || "";
   var defaultButtonHtml = button.innerHTML;
   var ui = window.MastheadCheck || {};

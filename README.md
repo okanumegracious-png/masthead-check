@@ -22,19 +22,29 @@ A complete, static site (HTML + CSS + a small JS helper) for the Masthead Check 
 | Fix pack | `fixpack.html` | NDS-native guidance (form field, error summary, skip link, masthead, image alt), a 30/60/90-day plan, owner matrix and 20-minute walkthrough; companion to the NIMC report |
 | Aggregate dashboard | `dashboard.html` | Ten anonymised **synthetic demo** sites, labelled as such: rule distributions, page weight against the line, NDS adoption, no shaming |
 | Methodology | `methodology.html` | How a run works, scoring, limits, right of reply, corrections, privacy, public changelog |
+| Check a website | `check.html` | The live NDS check: paste a URL, and the published results the audit workflow commits |
 
 Supporting files:
 
 ```
 assets/css/site.css        Design system and page styles (print CSS included)
 assets/js/site.js          Print button, mobile nav, copy-code buttons
+assets/js/check.js         Live check form (endpoint, or the GitHub queue fallback)
+assets/js/check-render.js  Shared result-card renderer
 assets/fonts/              Inter woff2 (400/500/600), self-hosted
 assets/icons/              Favicon
 data/audits/nimc-2026-12-17.json  Audit record behind the real sample scorecard (MC-2026-015) and the JSON format example
-tools/                      Helper pages (for example the OG card)
+data/checks/               Live-check results committed by the audit workflow
+server/                    Check core shared by every adapter (detection, robots, pipeline)
+worker/index.js            Cloudflare Worker adapter (+ wrangler.toml)
+api/check.js               Vercel adapter
+netlify/functions/check.js  Netlify adapter
+scripts/                   Site build and the GitHub issue audit runner
+tools/                     Helper pages (for example the OG card)
 PRODUCT.md                 Product truth (from the brief)
 DESIGN.md                  The visual system, tokens and rules
-.github/workflows/pages.yml  Deploys the site to GitHub Pages on every push to main
+.github/workflows/pages.yml        Deploys the site to GitHub Pages on every push to main
+.github/workflows/audit-issue.yml  Runs the NDS check for an "Audit request" issue
 LICENSE                    MIT
 ```
 
@@ -54,6 +64,20 @@ The scorecard is print-ready: use **Print / save PDF** on the page for an A4 PDF
 
 Every push to `main` deploys the site with GitHub Actions. Pages must be enabled once:
 **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
+The same site also deploys to Netlify (`netlify.toml` builds `dist/` and ships the function): <https://masthead-check.netlify.app/>.
+
+## The live check
+
+One shared pipeline in `server/` fetches one public page - respecting robots.txt, identifying itself, capped at 2 MB - and detects the NDS layers (Inter, tokens, classes, components). Three adapters can run it:
+
+- **Cloudflare Worker (recommended):** `worker/index.js`. Deploy with `npx wrangler login && npx wrangler deploy`, then set the landing page's `data-api` to `https://<worker-host>/api/check`.
+- **Vercel:** `api/check.js`.
+- **Netlify:** `netlify/functions/check.js` (see `netlify.toml`).
+
+**No server at all?** The site falls back to a GitHub Actions queue: the form opens a prefilled issue, `.github/workflows/audit-issue.yml` runs the same check, commits the result to `data/checks/` and replies with a result link (`check.html?site=<host>`). That is the path GitHub Pages uses.
+
+Locally, `node server/dev-server.js` serves the site and `/api/check` on <http://localhost:4322>.
 
 ## Real and demo data
 

@@ -1,0 +1,8 @@
+# Cloudflare Worker for the live NDS check.
+# Deploy: npx wrangler login && npx wrangler deploy
+name = "masthead-check-api"
+main = "worker/index.js"
+compatibility_date = "2026-01-01"
+
+[observability]
+enabled = true
