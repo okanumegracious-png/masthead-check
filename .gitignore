@@ -14,3 +14,8 @@ Desktop.ini
 
 # Dependencies
 node_modules/
+
+# Build output and local Netlify state
+dist/
+.netlify/
+
