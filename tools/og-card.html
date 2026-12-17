@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Masthead Check - OG card (1200x630)</title>
+<!-- Source for assets/img/og-card.png. Render at 1200x630 and capture. -->
+<style>
+  @font-face {
+    font-family: "Inter";
+    src: url("../assets/fonts/inter-latin-400.woff2") format("woff2");
+    font-weight: 400;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "Inter";
+    src: url("../assets/fonts/inter-latin-500.woff2") format("woff2");
+    font-weight: 500;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "Inter";
+    src: url("../assets/fonts/inter-latin-600.woff2") format("woff2");
+    font-weight: 600;
+    font-display: block;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+  }
+  body {
+    font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+    color: #16151a;
+    background-color: #e7e6ea;
+    background-image:
+      radial-gradient(900px 420px at 92% -10%, rgba(59, 47, 224, 0.08), transparent 62%),
+      radial-gradient(700px 380px at 4% 110%, rgba(23, 22, 20, 0.07), transparent 60%),
+      url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+    background-repeat: no-repeat, no-repeat, repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 64px 72px;
+  }
+
+  .notice {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #fbf9f2;
+    border: 1px solid #d8d1bf;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.65),
+      0 2px 0 rgba(23, 22, 20, 0.04),
+      0 28px 48px -24px rgba(23, 22, 20, 0.45);
+    rotate: -0.4deg;
+    padding: 48px 56px 44px;
+    display: flex;
+    flex-direction: column;
+  }
+  .notice::before, .notice::after {
+    content: "";
+    position: absolute;
+    top: 12px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #c8c2b2, #6f6a5d 72%);
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+  }
+  .notice::before { left: 16px; }
+  .notice::after { right: 16px; }
+
+  .tape {
+    position: absolute;
+    top: -16px;
+    left: 96px;
+    width: 128px;
+    height: 34px;
+    background: linear-gradient(180deg, rgba(228, 221, 199, 0.94), rgba(212, 204, 180, 0.84));
+    box-shadow: 0 1px 2px rgba(23, 22, 20, 0.14);
+    rotate: -4deg;
+    mask: linear-gradient(90deg, transparent 0, #000 5px, #000 calc(100% - 5px), transparent 100%);
+    -webkit-mask: linear-gradient(90deg, transparent 0, #000 5px, #000 calc(100% - 5px), transparent 100%);
+  }
+
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #e3e0d8;
+  }
+  .notice-no {
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #6b6875;
+  }
+  .stamp {
+    display: inline-flex;
+    align-items: center;
+    border: 3px solid #3b2fe0;
+    color: #3b2fe0;
+    border-radius: 4px;
+    padding: 6px 16px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    rotate: -2deg;
+    opacity: 0.9;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 34px;
+  }
+  .brand svg { display: block; }
+  .brand-word {
+    font-size: 38px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .brand-word em {
+    font-style: normal;
+    color: #3b2fe0;
+  }
+
+  h1 {
+    margin: 26px 0 0;
+    font-size: 72px;
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 1.02;
+    max-width: 20ch;
+  }
+  h1 em {
+    font-style: normal;
+    color: #3b2fe0;
+  }
+
+  .foot {
+    margin-top: auto;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    padding-top: 22px;
+    border-top: 1px solid #e3e0d8;
+  }
+  .url {
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    font-size: 19px;
+    color: #16151a;
+    letter-spacing: 0.01em;
+  }
+  .indep {
+    font-size: 16px;
+    color: #6b6875;
+    text-align: right;
+    max-width: 34ch;
+    line-height: 1.45;
+  }
+  .indep strong { color: #16151a; font-weight: 500; }
+</style>
+</head>
+<body>
+  <div class="notice">
+    <div class="tape"></div>
+    <div class="head">
+      <span class="notice-no">Public notice · MC-001</span>
+      <span class="stamp">Independent</span>
+    </div>
+
+    <div class="brand">
+      <svg width="46" height="46" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#16151a"/>
+        <rect x="7" y="8" width="18" height="3.2" rx="1.6" fill="#fbf9f2"/>
+        <path d="M9.5 19.6l4 4L22.6 14" fill="none" stroke="#fbf9f2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-word">Masthead <em>Check</em></span>
+    </div>
+
+    <h1>A citizen-first check on <em>Nigeria's public websites.</em></h1>
+
+    <div class="foot">
+      <span class="url">okanumegracious-png.github.io/masthead-check</span>
+      <span class="indep"><strong>Independent</strong> · not affiliated with NITDA or the NDS team</span>
+    </div>
+  </div>
+</body>
+</html>
