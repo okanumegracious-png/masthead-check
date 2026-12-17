@@ -1,5 +1,11 @@
 [
   {
+    "slug": "fmhapr-gov-ng",
+    "url": "https://fmhapr.gov.ng/nersi/",
+    "checkedAt": "2026-12-17T05:35:01.363Z",
+    "overall": "fail"
+  },
+  {
     "slug": "example-com",
     "url": "https://example.com/",
     "checkedAt": "2026-12-17T05:25:52.661Z",

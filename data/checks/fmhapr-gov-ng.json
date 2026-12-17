@@ -1,0 +1,55 @@
+{
+  "url": "https://fmhapr.gov.ng/nersi/",
+  "finalUrl": "https://fmhapr.gov.ng/nersi/",
+  "checkedAt": "2026-12-17T05:35:01.363Z",
+  "methodology": "live-nds-1",
+  "facts": {
+    "https": true,
+    "govNg": true,
+    "htmlBytes": 780329,
+    "status": 200
+  },
+  "nds": {
+    "layers": [
+      {
+        "id": "inter",
+        "label": "Inter typeface",
+        "status": "fail",
+        "detail": "No Inter request found.",
+        "evidence": []
+      },
+      {
+        "id": "classes",
+        "label": "NDS classes",
+        "status": "fail",
+        "detail": "No nds- class names found.",
+        "evidence": []
+      },
+      {
+        "id": "tokens",
+        "label": "NDS tokens",
+        "status": "fail",
+        "detail": "No --nds-* tokens or data-nds-* attributes found.",
+        "evidence": []
+      },
+      {
+        "id": "components",
+        "label": "NDS components",
+        "status": "fail",
+        "detail": "No known NDS component names found.",
+        "evidence": []
+      }
+    ],
+    "overall": "fail"
+  },
+  "notChecked": [
+    "Accessibility, keyboard and screen-reader behaviour",
+    "Speed, Lighthouse and Core Web Vitals",
+    "Full page weight across every asset",
+    "Pages other than the one you entered",
+    "Back-end code or procurement"
+  ],
+  "userAgent": "MastheadCheckBot/0.1 (+https://okanumegracious-png.github.io/masthead-check/; independent NDS adoption check)",
+  "slug": "fmhapr-gov-ng",
+  "issue": 2
+}
