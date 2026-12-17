@@ -838,10 +838,10 @@ ol {
 
 /* ---------- Rule table ---------- */
 .table-wrap {
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border: 0;
+  border-radius: 0;
   overflow: hidden;
-  background: var(--paper);
+  background: transparent;
 }
 .table-scroll {
   overflow-x: auto;
@@ -899,7 +899,6 @@ table.data .tool {
   color: #e8e6ef;
   border-radius: var(--radius-sm);
   overflow: hidden;
-  border: 1px solid #2c2a34;
 }
 .code-head {
   display: flex;
@@ -1203,6 +1202,44 @@ table.data .tool {
   .report-body {
     padding: 26px 24px 32px;
   }
+}
+
+/* Flatten inner containers of the report: one card (the report), dividers inside. */
+.report-body .verdict-cell {
+  border: 0;
+  border-top: 2px solid var(--line-strong);
+  border-radius: 0;
+  background: transparent;
+  padding: 12px 0 0;
+}
+.report-body .verdict-cell--pass {
+  border-top-color: var(--pass);
+}
+.report-body .verdict-cell--warn {
+  border-top-color: var(--warn);
+}
+.report-body .verdict-cell--fail {
+  border-top-color: var(--fail);
+}
+.report-body .chart {
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+.report-body .fix {
+  border: 0;
+  border-top: 1px solid var(--line-strong);
+  border-radius: 0;
+}
+.report-body .fix-head {
+  background: transparent;
+  padding-inline: 0;
+}
+.report-body .list-card {
+  border: 0;
+  border-top: 1px solid var(--line-strong);
+  border-radius: 0;
+  padding: 18px 0 0;
 }
 
 /* Verdict band */
@@ -1806,7 +1843,7 @@ table.data .tool {
 }
 
 .prose {
-  max-width: 760px;
+  max-width: 70ch;
 }
 .prose h2 {
   font-size: 26px;
@@ -2754,35 +2791,7 @@ table.data,
   }
 }
 
-/* ---------- Plates and previews ---------- */
-.plate {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.plate img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-.plate figcaption {
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.plate--run {
-  margin-top: 22px;
-  padding: 16px 18px 12px;
-  border: 1px solid var(--line);
-  background: #fbf9f2;
-}
-.plate--run figcaption {
-  padding-top: 6px;
-  border-top: 1px solid var(--line);
-}
-
+/* ---------- Preview sheets ---------- */
 .preview-row {
   display: grid;
   grid-template-columns: 1fr 1fr;

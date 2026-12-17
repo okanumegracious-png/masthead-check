@@ -86,11 +86,12 @@ Keyboard operable, visible `:focus-visible` rings, semantic landmarks, skip link
 
 ## Detector notes
 
-Run: `impeccable detect --json <pages> assets/css/site.css`.
+Run: `impeccable detect --json <pages> assets/css/site.css` and `impeccable detect <served pages>`.
 
 - `overused-font` (Inter): waived in `.impeccable/config.json` - brand font pinned by the brief.
 - `cream-palette`: addressed by moving the wall to a cool plaster `#e7e6ea`; the warm values that remain are paper and tape, not the page ground.
 - `repeating-gradient`: replaced by an SVG fractal-noise grain on the wall and a dotted hatch for "not run".
 - `side-tab`: removed from the side nav and the changelog.
 - `skipped-heading`: dashboard panel titles promoted to H2.
-- Remaining `cramped-padding` on table wrappers is a false positive: the table cells carry their own 13×20px inset inside a bordered scrolling wrapper. Remaining hover-contrast notes compare the global link rule against the dark footer, where a more specific rule sets hover to white; fixed by removing the hover colour change.
+- `nested-cards`: report internals flattened (verdict cells, chart, fixes, list cards); the two remaining instances are the callout and independence note inside the report, kept deliberately as document semantics.
+- `line-length`: prose is capped at 70ch; remaining notes come from data tables and code snippets, which are intentionally wider and scroll inside their wrappers. `text-wrap: pretty` is set on body copy.
