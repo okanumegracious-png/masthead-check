@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Methodology - Masthead Check</title>
+<meta name="description" content="How Masthead Check measures Nigerian public websites: the checks, the scoring, the limits, right of reply, corrections, and the public changelog." />
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+<link rel="stylesheet" href="assets/css/site.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <div class="wrap">
+    <span><strong>Independent</strong> · not affiliated with NITDA or the NDS team</span>
+    <div class="tb-right">
+      <span>Methodology v0.9</span>
+      <a href="#changelog">Changelog</a>
+    </div>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <rect class="bm-bg" width="32" height="32" rx="8"/>
+        <rect class="bm-bar" x="7" y="8" width="18" height="3.2" rx="1.6"/>
+        <path class="bm-check" d="M9.5 19.6l4 4L22.6 14"/>
+      </svg>
+      <span class="brand-word">Masthead <em>Check</em></span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="index.html#what">What we check</a></li>
+        <li><a href="scorecard.html">Scorecard</a></li>
+        <li><a href="fixpack.html">Fix pack</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="methodology.html" aria-current="page">Methodology</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--primary btn--sm nav-cta" href="index.html#intake">Request an audit</a>
+    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+  </div>
+  <div class="nav-mobile" id="mobile-menu">
+    <ul>
+      <li><a href="index.html#what">What we check</a></li>
+      <li><a href="scorecard.html">Scorecard</a></li>
+      <li><a href="fixpack.html">Fix pack</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="methodology.html">Methodology</a></li>
+      <li><a href="index.html#intake">Request an audit</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <h1>The method, in public.</h1>
+      <p class="lede">Every check, every limit, every change - versioned. If you cannot re-run it, we should not claim it.</p>
+      <div class="head-meta">
+        <span class="chip chip--outline">Version v0.9</span>
+        <span class="chip chip--outline">16 December 2026</span>
+        <span class="chip chip--outline">Open source · MIT</span>
+        <a class="chip chip--accent" href="#changelog">Public changelog ↓</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="section section--tight">
+    <div class="wrap">
+      <div class="layout-side">
+
+        <nav class="side-nav" aria-label="On this page">
+          <span class="sn-title">Contents</span>
+          <a href="#run">1 · The run</a>
+          <a href="#scoring">2 · Scoring</a>
+          <a href="#limits">3 · Limits</a>
+          <a href="#reply">4 · Right of reply</a>
+          <a href="#corrections">5 · Corrections</a>
+          <a href="#privacy">6 · Privacy &amp; aggregates</a>
+          <a href="#changelog">7 · Changelog</a>
+        </nav>
+
+        <div class="prose" style="max-width:800px">
+
+          <section id="run">
+            <h2>1 · The run</h2>
+            <p>One run checks <strong>one public page per site</strong>. The engine is Playwright driving a mobile viewport, with axe-core for automated accessibility and Lighthouse CI for the speed trace. The URL is fetched the way any visitor would fetch it: no login, no key, no private endpoint.</p>
+            <ul>
+              <li>robots.txt is fetched and respected; disallowed pages are not checked.</li>
+              <li>Requests identify themselves as Masthead Check and follow rate limits and <code>Retry-After</code>.</li>
+              <li>Results are stored as JSON files in the repository. There is no database.</li>
+              <li>Runs are automated with GitHub Actions; every report carries its run date and methodology version.</li>
+            </ul>
+            <p>The six checks are: Accessibility, Page weight, Speed, Masthead, NDS adoption and Content. They map to the NDS's published rules - but this is an independent reading of those rules, not an official NDS assessment.</p>
+          </section>
+
+          <section id="scoring">
+            <h2>2 · Scoring</h2>
+            <p>Each rule gets one of four outcomes. The colour is a summary; the sentence next to it is the finding.</p>
+            <!-- impeccable-disable cramped-padding: table cells carry their own 13x20px inset inside the bordered scroll wrapper -->
+            <div class="table-wrap" style="margin-block:18px">
+              <div class="table-scroll">
+                <table class="data">
+                  <thead><tr><th scope="col">Outcome</th><th scope="col">Means</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="rag rag--pass">Pass</span></td><td>No critical automated issues; the manual checks for that rule pass; the key metric is under its line.</td></tr>
+                    <tr><td><span class="rag rag--warn">Partial</span></td><td>The automated pass is clean but manual issues remain, or NDS markers are incomplete, or a metric sits close to its line.</td></tr>
+                    <tr><td><span class="rag rag--fail">Fail</span></td><td>A critical automated issue, a missing label, skip link or alt text, or a metric over its line.</td></tr>
+                    <tr><td><span class="rag rag--skip">Not run</span></td><td>We did not run it. Stated plainly, never guessed and never counted as a pass.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <h3>The lines</h3>
+            <ul>
+              <li><strong>Page weight:</strong> total transfer must stay under <strong>700 KB</strong>.</li>
+              <li><strong>Speed:</strong> LCP ≤ 2.5 s passes, 2.5-4 s needs attention, over 4 s fails - lab trace, mobile 3G, one run.</li>
+              <li><strong>Masthead:</strong> official banner present, HTTPS valid, .gov.ng domain.</li>
+            </ul>
+          </section>
+
+          <section id="limits">
+            <h2>3 · Limits</h2>
+            <p>What a report does <strong>not</strong> mean:</p>
+            <ul>
+              <li>It is one page, not the whole site. Other templates may be better or worse.</li>
+              <li>Automated tools catch a subset of accessibility problems; a screen-reader pass on every component is out of scope.</li>
+              <li>Speed is a lab trace, not field data from real visitors.</li>
+              <li>Masthead and NDS adoption are markup-based: a visual match without the code counts as not adopted.</li>
+              <li>We do not test security, back-end code, procurement or whether a fix was later shipped.</li>
+            </ul>
+            <div class="callout callout--neutral">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+              <span>A finding is a sentence about one page on one day - not a verdict on the people who built it.</span>
+            </div>
+          </section>
+
+          <section id="reply">
+            <h2>4 · Right of reply</h2>
+            <p>Before anything is published, the agency receives its own report and fix pack. It has the chance to correct facts, point to work in progress, or answer any finding. Its response is published alongside the report, in its own words, unedited but attributed.</p>
+            <p>Nothing about an agency is published until that window closes - the report is not a gotcha.</p>
+          </section>
+
+          <section id="corrections">
+            <h2>5 · Corrections</h2>
+            <p>If a figure or a claim is wrong, write to <a href="mailto:corrections@mastheadcheck.ng">corrections@mastheadcheck.ng</a> with the report number. We re-run the check where possible, answer within five working days, and log every correction in the changelog below. A corrected report keeps its number and shows its revision date.</p>
+          </section>
+
+          <section id="privacy">
+            <h2>6 · Privacy &amp; aggregates</h2>
+            <p>Only public pages are read. No personal data is collected, and the aggregate dashboard names no agency: sites are letters, and each agency already holds its own report. The tool sets no cookies and runs no analytics of its own.</p>
+          </section>
+
+          <section id="changelog">
+            <h2>7 · Changelog</h2>
+            <p>Methodology changes are dated, versioned and listed here - including the ones that made earlier results look better or worse.</p>
+
+            <div class="changelog" style="margin-top:22px">
+              <div class="change change--current">
+                <div class="change-head"><b>v0.9</b><span>16 December 2026 · current</span></div>
+                <ul>
+                  <li>NDS adoption markers detected at four layers: Inter, tokens, classes, components.</li>
+                  <li>"Not run" separated from "Fail" in every report and in the dashboard.</li>
+                  <li>Aggregate dashboard anonymisation rules published: letters only, no URLs, no screenshots.</li>
+                  <li>Two-person QA made mandatory before delivery.</li>
+                </ul>
+              </div>
+              <div class="change">
+                <div class="change-head"><b>v0.8</b><span>2 November 2026</span></div>
+                <ul>
+                  <li>700 KB page-weight threshold confirmed and the heaviest-asset list added.</li>
+                  <li>Fonts counted as their own asset category.</li>
+                </ul>
+              </div>
+              <div class="change">
+                <div class="change-head"><b>v0.7</b><span>14 September 2026</span></div>
+                <ul>
+                  <li>Manual accessibility checks expanded: zoom/reflow at 320 px, focus visibility, error summary.</li>
+                  <li>Readability scores reported but never used alone to fail a page.</li>
+                </ul>
+              </div>
+              <div class="change">
+                <div class="change-head"><b>v0.6</b><span>3 August 2026 · first public version</span></div>
+                <ul>
+                  <li>Six checks, one page per site, JSON in the repo.</li>
+                  <li>Lighthouse mobile 3G protocol fixed for repeatability.</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <h2>Contact</h2>
+            <p>Questions about the method, or a site you want checked: <a href="mailto:hello@mastheadcheck.ng">hello@mastheadcheck.ng</a>.</p>
+            <div class="independence" style="margin-top:18px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span><strong>Independent</strong> · not affiliated with NITDA or the NDS team. This methodology is ours, not an official NDS document.</span>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="brand" href="index.html">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <rect class="bm-bg" width="32" height="32" rx="8"/>
+            <rect class="bm-bar" x="7" y="8" width="18" height="3.2" rx="1.6"/>
+            <path class="bm-check" d="M9.5 19.6l4 4L22.6 14"/>
+          </svg>
+          <span class="brand-word">Masthead <em>Check</em></span>
+        </a>
+        <p>An independent, open-source scorecard for Nigerian public websites. Inter plus one accent. No coat of arms, no official masthead.</p>
+      </div>
+      <div>
+        <h4>The product</h4>
+        <ul>
+          <li><a href="index.html#what">What we check</a></li>
+          <li><a href="scorecard.html">Sample scorecard</a></li>
+          <li><a href="fixpack.html">Fix pack</a></li>
+          <li><a href="dashboard.html">Aggregate dashboard</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>The project</h4>
+        <ul>
+          <li><a href="methodology.html">Methodology</a></li>
+          <li><a href="methodology.html#changelog">Changelog</a></li>
+          <li><a href="index.html#roadmap">Roadmap</a></li>
+          <li><a href="index.html#intake">Request an audit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:hello@mastheadcheck.ng">hello@mastheadcheck.ng</a></li>
+          <li><a href="mailto:corrections@mastheadcheck.ng">Corrections</a></li>
+          <li><a href="#">GitHub repository</a></li>
+          <li><a href="#">Press kit</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="indep-line">Independent · not affiliated with NITDA or the NDS team</span>
+      <span>© 2026 Masthead Check · MIT · Methodology v0.9</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

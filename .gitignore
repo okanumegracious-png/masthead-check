@@ -1,0 +1,16 @@
+# OS noise
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Impeccable runtime artifacts (captures, reviews, comps, question state)
+.impeccable/shots/
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/questions/
+.impeccable/build/
+.impeccable/live/
+.impeccable/config.local.json
+
+# Dependencies
+node_modules/

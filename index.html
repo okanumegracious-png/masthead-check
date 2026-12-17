@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Masthead Check - a citizen-first check on Nigeria's public websites</title>
+<meta name="description" content="An independent, open-source scorecard that tests public Nigerian government websites against the NDS's published rules and turns the results into a prioritised, NDS-native fix pack." />
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+<link rel="stylesheet" href="assets/css/site.css" />
+</head>
+<body class="wall-page">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <div class="wrap">
+    <span><strong>Independent</strong> · not affiliated with NITDA or the NDS team</span>
+    <div class="tb-right">
+      <span>Methodology v0.9</span>
+      <a href="methodology.html#changelog">Changelog</a>
+    </div>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <rect class="bm-bg" width="32" height="32" rx="8"/>
+        <rect class="bm-bar" x="7" y="8" width="18" height="3.2" rx="1.6"/>
+        <path class="bm-check" d="M9.5 19.6l4 4L22.6 14"/>
+      </svg>
+      <span class="brand-word">Masthead <em>Check</em></span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="#what">What we check</a></li>
+        <li><a href="scorecard.html">Scorecard</a></li>
+        <li><a href="fixpack.html">Fix pack</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="methodology.html">Methodology</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--primary btn--sm nav-cta" href="#intake">Request an audit</a>
+    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+  </div>
+  <div class="nav-mobile" id="mobile-menu">
+    <ul>
+      <li><a href="#what">What we check</a></li>
+      <li><a href="scorecard.html">Scorecard</a></li>
+      <li><a href="fixpack.html">Fix pack</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="methodology.html">Methodology</a></li>
+      <li><a href="#intake">Request an audit</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO: the wall ============ -->
+  <section class="wall hero-wall" aria-labelledby="hero-title">
+    <div class="wrap">
+      <article class="notice notice--hero notice--tilt-l">
+        <span class="tape tape--tl" aria-hidden="true"></span>
+        <span class="tape tape--br" aria-hidden="true"></span>
+        <div class="notice-head">
+          <span class="notice-no">Public notice · MC-001 · 16 Dec 2026</span>
+          <span class="stamp" aria-hidden="true">Independent</span>
+        </div>
+        <h1 id="hero-title">A citizen-first check on <em>Nigeria's public websites.</em></h1>
+        <p class="lede">An independent, open-source scorecard that tests public Nigerian government websites against the NDS's published rules - and turns the results into a prioritised, NDS-native fix pack.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="scorecard.html">
+            See a sample scorecard
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#intake">Request an audit</a>
+        </div>
+        <p class="hero-facts">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg> Public pages only</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Read-only, no logins</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg> One page per site per run</span>
+        </p>
+      </article>
+
+      <div class="wall-side">
+        <article class="notice notice--tilt-r notice--scorecard" aria-label="Sample scorecard summary">
+          <div class="notice-head">
+            <span class="notice-no">Posted: sample report</span>
+            <span class="chip chip--accent">Demo</span>
+          </div>
+          <p class="mini-title">Federal Ministry of Education</p>
+          <p class="mini-sub">Homepage · 16 Dec 2026 · v0.9</p>
+          <ul class="mini-rules">
+            <li><span>Accessibility</span><span class="rag rag--fail">Fail</span></li>
+            <li><span>Page weight</span><span class="rag rag--fail">2.61 MB</span></li>
+            <li><span>Speed</span><span class="rag rag--fail">LCP 6.4 s</span></li>
+            <li><span>Masthead</span><span class="rag rag--pass">Pass</span></li>
+            <li><span>NDS adoption</span><span class="rag rag--warn">Partial</span></li>
+            <li><span>Content</span><span class="rag rag--warn">Partial</span></li>
+          </ul>
+          <div class="mini-weight">
+            <div class="mini-weight-label"><span>Page weight</span><span class="mono">700 KB line</span></div>
+            <div class="mini-weight-track"><span style="width:100%"></span><i style="left:26.2%"></i></div>
+          </div>
+          <a class="mini-link" href="scorecard.html">Read the full scorecard →</a>
+        </article>
+
+        <article class="notice notice--plain notice--stamp">
+          <span class="stamp stamp--red" aria-hidden="true">Not official</span>
+          <p><strong>Independent</strong> · not affiliated with NITDA or the NDS team.</p>
+          <p class="small">A public check, signed - with no coat of arms, official masthead or flag kitsch.</p>
+        </article>
+      </div>
+    </div>
+    <div class="wall-floor" aria-hidden="true">
+      <div class="wrap">
+        <span class="pinned-note pinned-note--a">6 rules</span>
+        <span class="pinned-note pinned-note--b">700 KB page-weight line</span>
+        <span class="pinned-note pinned-note--c">30 / 60 / 90 follow-up</span>
+        <span class="pinned-note pinned-note--d">Open source · MIT</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PERMISSIONLESS ============ -->
+  <section class="wall-section" id="permissionless" aria-labelledby="permissionless-title">
+    <div class="wrap">
+      <article class="notice notice--tilt-r notice--wide">
+        <span class="tape tape--tr" aria-hidden="true"></span>
+        <div class="notice-head">
+          <span class="notice-no">Notice MC-002</span>
+          <span class="stamp" aria-hidden="true">Permissionless</span>
+        </div>
+        <h2 id="permissionless-title">Why it is permissionless</h2>
+        <p class="lede">No access, no keys, no procurement. Everything below reads like a public page, because it only reads public pages.</p>
+
+        <ol class="ruled-list">
+          <li>
+            <span class="ruled-num">01</span>
+            <div>
+              <h3>It reads only public pages</h3>
+              <p>No logins, no private data, no vulnerability scanning - the same view a citizen gets.</p>
+            </div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </li>
+          <li>
+            <span class="ruled-num">02</span>
+            <div>
+              <h3>No government access, no WordPress key, no procurement</h3>
+              <p>If the page is public, the audit needs nothing else from anyone.</p>
+            </div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16"/><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 7.5-2"/></svg>
+          </li>
+          <li>
+            <span class="ruled-num">03</span>
+            <div>
+              <h3>Built with the free React kit or plain HTML/CSS</h3>
+              <p>No licence to buy, no vendor to pick. This very site is plain HTML and CSS.</p>
+            </div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m13 4-2 16"/></svg>
+          </li>
+          <li>
+            <span class="ruled-num">04</span>
+            <div>
+              <h3>It respects robots.txt and rate limits</h3>
+              <p>It identifies itself, checks one page per site per run, and backs off when a server says so.</p>
+            </div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="12" rx="3"/><path d="M12 8V4"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/><path d="M9 18h6"/></svg>
+          </li>
+          <li>
+            <span class="ruled-num">05</span>
+            <div>
+              <h3>An agency sees its report before anyone else does</h3>
+              <p>Right of reply first, publication second - every report, every time.</p>
+            </div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          </li>
+        </ol>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ WHAT WE CHECK ============ -->
+  <section class="wall-section" id="what" aria-labelledby="what-title">
+    <div class="wrap">
+      <article class="notice notice--tilt-l notice--wide">
+        <span class="tape tape--tl" aria-hidden="true"></span>
+        <div class="notice-head">
+          <span class="notice-no">Notice MC-003</span>
+          <span class="stamp" aria-hidden="true">Measured</span>
+        </div>
+        <h2 id="what-title">What we check</h2>
+        <p class="lede">Six checks against the NDS's published rules, run on one public page per site, with the tools named.</p>
+
+        <!-- impeccable-disable cramped-padding: table cells carry their own 13x20px inset inside the bordered scroll wrapper -->
+        <div class="table-wrap" style="margin-top:24px">
+          <div class="table-scroll">
+            <table class="data">
+              <thead>
+                <tr><th scope="col">Rule</th><th scope="col">How the tool checks it</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Accessibility</td>
+                  <td><span class="tool">axe-core</span> automated pass, plus manual keyboard, focus, zoom/reflow and form checks: labels, error summary, skip link, alt text.</td>
+                </tr>
+                <tr>
+                  <td>Page weight</td>
+                  <td>Total transfer size against <strong>700 KB</strong>, with the heaviest assets listed by name.</td>
+                </tr>
+                <tr>
+                  <td>Speed</td>
+                  <td><span class="tool">Lighthouse</span> mobile 3G trace and LCP - clearly marked when not run.</td>
+                </tr>
+                <tr>
+                  <td>Masthead</td>
+                  <td>Official masthead/banner presence, HTTPS, and a .gov.ng domain.</td>
+                </tr>
+                <tr>
+                  <td>NDS adoption</td>
+                  <td>Inter, NDS tokens, classes and components detected in the delivered markup.</td>
+                </tr>
+                <tr>
+                  <td>Content</td>
+                  <td>Page title, H1, readability, and plain-language flags a human then reviews.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="small" style="margin-top:14px">The method, its limits and its changelog are public: <a href="methodology.html">read the methodology</a>.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ WHAT YOU GET ============ -->
+  <section class="wall-section" id="deliverables" aria-labelledby="deliverables-title">
+    <div class="wrap">
+      <div class="wall-split">
+        <article class="notice notice--tilt-r notice--tall">
+          <span class="tape tape--tr" aria-hidden="true"></span>
+          <div class="notice-head">
+            <span class="notice-no">Notice MC-004</span>
+            <span class="stamp" aria-hidden="true">Delivered</span>
+          </div>
+          <h2 id="deliverables-title">What you get</h2>
+          <p class="lede">Four documents, each one useful on its own.</p>
+
+          <ol class="index-list">
+            <li>
+              <span class="index-num">01</span>
+              <div class="index-body">
+                <h3><a href="scorecard.html">A one-page scorecard</a> <span class="chip chip--outline">HTML + PDF</span></h3>
+                <p>Red/amber/green by rule, the 700 KB line on a chart, and the top five fixes ranked by impact and effort - each with the NDS component or snippet that solves it.</p>
+              </div>
+            </li>
+            <li>
+              <span class="index-num">02</span>
+              <div class="index-body">
+                <h3><a href="fixpack.html">A fix pack</a> <span class="chip chip--outline">NDS-native</span></h3>
+                <p>Form field, error summary, skip link, masthead and image-alt guidance; a 30/60/90-day plan; an owner matrix for content, ICT, design and procurement.</p>
+              </div>
+            </li>
+            <li>
+              <span class="index-num">03</span>
+              <div class="index-body">
+                <h3><a href="dashboard.html">An aggregate dashboard</a> <span class="chip chip--outline">10 sites</span></h3>
+                <p>Anonymised patterns across sites - no names, no league table, no shaming.</p>
+              </div>
+            </li>
+            <li>
+              <span class="index-num">04</span>
+              <div class="index-body">
+                <h3>A 20-minute walkthrough</h3>
+                <p>For the web or communications team: the scorecard, the trace, the fixes, the owners, the next date.</p>
+              </div>
+            </li>
+          </ol>
+        </article>
+
+        <aside class="wall-aside">
+          <div class="notice notice--tilt-l notice--small">
+            <span class="notice-no">Pinned note</span>
+            <p class="hand-note">"Here is what we measured, here is what we did not measure, here is what to do next."</p>
+            <p class="small">The tone of every report we publish.</p>
+          </div>
+          <div class="notice notice--plain notice--small">
+            <span class="notice-no">Formats</span>
+            <ul class="plain-list">
+              <li>Scorecard - HTML + print CSS to PDF</li>
+              <li>Fix pack - HTML + component snippets</li>
+              <li>Dashboard - static HTML, no tracking</li>
+              <li>Walkthrough - 20 minutes, screen share</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW A RUN WORKS ============ -->
+  <section class="wall-section" id="process" aria-labelledby="process-title">
+    <div class="wrap">
+      <article class="notice notice--wide">
+        <div class="notice-head">
+          <span class="notice-no">Notice MC-005</span>
+          <span class="stamp" aria-hidden="true">Process</span>
+        </div>
+        <h2 id="process-title">How a run works</h2>
+        <p class="lede">Intake to follow-up. The same five steps for three sites or ten.</p>
+
+        <div class="steps" style="margin-top:26px">
+          <div class="step">
+            <span class="step-num">Step 1</span>
+            <h3>Intake</h3>
+            <p>Agency, URL, contact, deadline. No access requested.</p>
+          </div>
+          <div class="step">
+            <span class="step-num">Step 2</span>
+            <h3>Audit run</h3>
+            <p>One public page, Playwright + axe-core + Lighthouse, JSON output.</p>
+          </div>
+          <div class="step">
+            <span class="step-num">Step 3</span>
+            <h3>Two-person QA</h3>
+            <p>Every finding re-read by a second person before it ships.</p>
+          </div>
+          <div class="step">
+            <span class="step-num">Step 4</span>
+            <h3>Delivery</h3>
+            <p>The agency gets the report and the fix pack first.</p>
+          </div>
+          <div class="step">
+            <span class="step-num">Step 5</span>
+            <h3>30/60/90 follow-up</h3>
+            <p>Track fixes shipped and repeat the audit.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ ROADMAP ============ -->
+  <section class="wall-section" id="roadmap" aria-labelledby="roadmap-title">
+    <div class="wrap">
+      <div class="roadmap">
+        <article class="notice notice--tilt-l roadmap-card">
+          <div class="notice-head">
+            <span class="notice-no">Now</span>
+            <span class="stamp" aria-hidden="true">v1</span>
+          </div>
+          <h2 id="roadmap-title">v1 <span class="roadmap-time">~2 weeks</span></h2>
+          <ul class="plain-list plain-list--check">
+            <li>Audit 3 sites</li>
+            <li>One-page scorecard</li>
+            <li>NDS-native fix pack</li>
+          </ul>
+        </article>
+        <article class="notice notice--tilt-r roadmap-card roadmap-card--next">
+          <div class="notice-head">
+            <span class="notice-no">Next</span>
+            <span class="stamp" aria-hidden="true">v2</span>
+          </div>
+          <h2>v2 <span class="roadmap-time">~6 weeks</span></h2>
+          <ul class="plain-list plain-list--check">
+            <li>10 sites + aggregate dashboard</li>
+            <li>One generic "apply for a service" workflow prototype, built entirely from NDS components</li>
+            <li>A content-operations playbook</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INTAKE ============ -->
+  <section class="wall-section" id="intake" aria-labelledby="intake-title">
+    <div class="wrap">
+      <article class="notice notice--wide notice--tilt-r">
+        <span class="tape tape--tr" aria-hidden="true"></span>
+        <div class="notice-head">
+          <span class="notice-no">Notice MC-006</span>
+          <span class="stamp" aria-hidden="true">Open</span>
+        </div>
+        <div class="intake-grid">
+          <div>
+            <h2 id="intake-title">Request an audit</h2>
+            <p class="lede">Agency, civil-society group or newsroom: send the public URL and a contact. If it is public, we can check it.</p>
+            <div class="btn-row" style="margin-top:22px">
+              <a class="btn btn--primary" href="mailto:audits@mastheadcheck.ng?subject=Audit%20request&body=Agency%20or%20organisation%3A%0APublic%20URL%3A%0AContact%20email%3A%0AAnything%20we%20should%20know%3A">
+                Email an audit request
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              </a>
+              <a class="btn btn--ghost" href="methodology.html">Read the runbook first</a>
+            </div>
+          </div>
+          <div class="intake-side">
+            <span class="notice-no">What to send</span>
+            <ul class="plain-list">
+              <li>The public URL (one page is enough)</li>
+              <li>A contact who can receive the report</li>
+              <li>Any deadline or publication date</li>
+              <li>What you want to do with the result</li>
+            </ul>
+            <p class="small">Send no documents, passwords or access - the public URL is enough. We reply within five working days.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ INDEPENDENCE ============ -->
+  <section class="wall-section wall-section--last" aria-labelledby="independence-title">
+    <div class="wrap">
+      <article class="notice notice--stamp-wide notice--tilt-l">
+        <span class="stamp stamp--big" aria-hidden="true">Independent</span>
+        <h2 id="independence-title">Not affiliated with NITDA or the NDS team.</h2>
+        <p class="lede">Masthead Check is a citizen-led, open-source project. It uses the NDS's published rules as the yardstick, shares each agency's report with that agency first, and takes no government access, keys or procurement. Inter plus one accent. No coat of arms, no official masthead, no green-white-green flag kitsch.</p>
+        <p class="small">Corrections: <a href="mailto:corrections@mastheadcheck.ng">corrections@mastheadcheck.ng</a> · Methodology v0.9 · <a href="methodology.html#changelog">public changelog</a></p>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="brand" href="index.html">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <rect class="bm-bg" width="32" height="32" rx="8"/>
+            <rect class="bm-bar" x="7" y="8" width="18" height="3.2" rx="1.6"/>
+            <path class="bm-check" d="M9.5 19.6l4 4L22.6 14"/>
+          </svg>
+          <span class="brand-word">Masthead <em>Check</em></span>
+        </a>
+        <p>An independent, open-source scorecard for Nigerian public websites. Inter plus one accent. No coat of arms, no official masthead.</p>
+      </div>
+      <div>
+        <h4>The product</h4>
+        <ul>
+          <li><a href="#what">What we check</a></li>
+          <li><a href="scorecard.html">Sample scorecard</a></li>
+          <li><a href="fixpack.html">Fix pack</a></li>
+          <li><a href="dashboard.html">Aggregate dashboard</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>The project</h4>
+        <ul>
+          <li><a href="methodology.html">Methodology</a></li>
+          <li><a href="methodology.html#changelog">Changelog</a></li>
+          <li><a href="#roadmap">Roadmap</a></li>
+          <li><a href="#intake">Request an audit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:hello@mastheadcheck.ng">hello@mastheadcheck.ng</a></li>
+          <li><a href="mailto:corrections@mastheadcheck.ng">Corrections</a></li>
+          <li><a href="#">GitHub repository</a></li>
+          <li><a href="#">Press kit</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="indep-line">Independent · not affiliated with NITDA or the NDS team</span>
+      <span>© 2026 Masthead Check · MIT · Methodology v0.9</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

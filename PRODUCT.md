@@ -1,0 +1,65 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+## Stack
+
+delegated: static HTML/CSS/JS, self-contained and hostable on GitHub Pages, Netlify or Vercel - the brief allows plain HTML/CSS; no NDS React kit is used because the design direction explicitly excludes the Nigeria design system from this project's own look.
+
+## Users
+
+- Primary: Nigerian citizens, journalists, civil-society researchers and agency web/communications staff who need to know whether a public government website meets the NDS's published rules, and what to fix first.
+- Secondary: the audited agency's content, ICT, design and procurement owners who receive the fix pack.
+
+Situation: someone opens a .gov.ng site on a phone, it is slow or hard to use, and there is no public, independent, plain-language account of what is wrong or how to fix it.
+
+## Product Purpose
+
+An independent, open-source scorecard that tests public Nigerian government websites against the NDS's four published rules and turns the results into a prioritised, NDS-native fix pack. Success means an agency can act on a report in 30/60/90 days and a citizen can understand the verdict in one page.
+
+## Positioning
+
+Permissionless: it reads only public pages - no logins, no private data, no vulnerability scanning, no government access, no WordPress key, no procurement. It shares an agency's report with that agency before publishing anything, and it is permanently independent of NITDA and the NDS team.
+
+## Operating Context
+
+Ops loop: intake form -> audit runbook -> two-person QA -> delivery -> 30/60/90 follow-up. Metrics tracked: reports delivered, meetings, fixes shipped, repeat audits. A public changelog of the methodology is kept. Reports are one page (HTML + PDF) with a fixed cover line: "A citizen-first check of [Agency]'s public website" + date + methodology version.
+
+## Capabilities and Constraints
+
+- Checks: Accessibility (axe-core + manual keyboard/focus/zoom/reflow/form checks, labels, error summary, skip link, alt text), Page weight (total transfer against 700 KB, heaviest assets), Speed (Lighthouse mobile 3G, LCP, clearly marked if not run), Masthead (official masthead presence, HTTPS, .gov.ng), NDS adoption (Inter, tokens/classes/components detected), Content (title, H1, readability, plain-language flags).
+- Read-only, one page per site per run, respects robots.txt and rate limits, identifies itself.
+- Data is JSON in the repo; no database. Automation via GitHub Actions.
+- Roadmap: v1 (~2 weeks) 3 sites + scorecard + fix pack; v2 (~6 weeks) 10 sites + aggregate dashboard + one generic "apply for a service" workflow prototype in NDS components + content-operations playbook.
+- No backend exists in this static build; audit data shown in demo pages is synthetic and must be labelled as such.
+
+## Brand Commitments
+
+- Name: Masthead Check. Tagline: "A citizen-first check on Nigeria's public websites."
+- Wordmark and palette: Inter plus one accent; no coat of arms, no official masthead, no green-white-green flag kitsch.
+- Permanent line: "Independent - not affiliated with NITDA or the NDS team."
+- Tone: "Here is what we measured, here is what we did not measure, here is what to do next."
+- Inter is supplied in assets/ (400/500/600 woff2); it is the brand face.
+
+## Evidence on Hand
+
+- The concept brief (this request).
+- Inter woff2 files in ../assets/.
+- No real audit results, agency reports, testimonials or benchmarks exist yet. Demo data must be authored at full fidelity and labelled synthetic.
+- This build's confirmed scope: the full public site (landing, sample scorecard, fix pack, aggregate dashboard, methodology/changelog); the landing offers both primary actions side by side; the demo scorecard uses a real named agency with clearly synthetic, labelled data.
+
+## Product Principles
+
+1. Measure in public, with methods you can re-run.
+2. Name what was not measured as clearly as what was.
+3. Rank fixes by impact and effort, and hand over the component that solves them.
+4. No shaming: anonymise aggregates, give agencies the report first.
+5. Stay independent: no official marks, no government access, no flag kitsch.
+
+## Accessibility & Inclusion
+
+The product audits accessibility, so its own surfaces must model it: keyboard operable, visible focus, semantic landmarks, labelled forms, sufficient contrast, reflow at 320 px, respect for reduced motion.

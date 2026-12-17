@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fix pack - Masthead Check</title>
+<meta name="description" content="The NDS-native fix pack: form field, error summary, skip link, masthead and image-alt guidance, a 30/60/90-day plan and an owner matrix." />
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+<link rel="stylesheet" href="assets/css/site.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <div class="wrap">
+    <span><strong>Independent</strong> · not affiliated with NITDA or the NDS team</span>
+    <div class="tb-right">
+      <span>Methodology v0.9</span>
+      <a href="methodology.html#changelog">Changelog</a>
+    </div>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <rect class="bm-bg" width="32" height="32" rx="8"/>
+        <rect class="bm-bar" x="7" y="8" width="18" height="3.2" rx="1.6"/>
+        <path class="bm-check" d="M9.5 19.6l4 4L22.6 14"/>
+      </svg>
+      <span class="brand-word">Masthead <em>Check</em></span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="index.html#what">What we check</a></li>
+        <li><a href="scorecard.html">Scorecard</a></li>
+        <li><a href="fixpack.html" aria-current="page">Fix pack</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="methodology.html">Methodology</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--primary btn--sm nav-cta" href="index.html#intake">Request an audit</a>
+    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+  </div>
+  <div class="nav-mobile" id="mobile-menu">
+    <ul>
+      <li><a href="index.html#what">What we check</a></li>
+      <li><a href="scorecard.html">Scorecard</a></li>
+      <li><a href="fixpack.html">Fix pack</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="methodology.html">Methodology</a></li>
+      <li><a href="index.html#intake">Request an audit</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <h1>From scorecard to shipped fixes.</h1>
+      <p class="lede">The NDS-native companion to a report: five component patterns, a 30/60/90-day plan, an owner matrix, and a 20-minute walkthrough for the web or communications team.</p>
+      <div class="head-meta">
+        <span class="chip chip--outline">Federal Ministry of Education · demo</span>
+        <span class="chip chip--outline">Pack v1.0</span>
+        <span class="chip chip--outline">Methodology v0.9</span>
+        <span class="chip chip--accent">Synthetic data</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section section--tight">
+    <div class="wrap">
+      <div class="layout-side">
+
+        <nav class="side-nav" aria-label="On this page">
+          <span class="sn-title">In this pack</span>
+          <a href="#form-field">1 · Form field</a>
+          <a href="#error-summary">2 · Error summary</a>
+          <a href="#skip-link">3 · Skip link</a>
+          <a href="#masthead">4 · Masthead</a>
+          <a href="#image-alt">5 · Image alt</a>
+          <a href="#plan">30/60/90 plan</a>
+          <a href="#owners">Owner matrix</a>
+          <a href="#walkthrough">20-minute walkthrough</a>
+        </nav>
+
+        <div>
+          <div class="callout callout--neutral" style="margin-bottom:32px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            <span>Snippets use illustrative NDS pattern names to show the shape of the fix. Confirm class and component names against the current NDS documentation before shipping.</span>
+          </div>
+
+          <section id="form-field" style="padding-bottom:34px;border-bottom:1px solid var(--line);margin-bottom:34px">
+            <div class="prose">
+              <h2>1 · Form field</h2>
+              <p>Every input gets a <strong>visible label</strong>, a hint where the format is not obvious, and an error slot wired to the input. A placeholder is never the label: it disappears the moment someone types.</p>
+              <ul>
+                <li>Mark required fields in the label text ("Search", "Email (required)"), not with a lone asterisk.</li>
+                <li>Errors name the problem and the recovery: "Enter a date in DD/MM/YYYY", not "Invalid input".</li>
+                <li>Wire hint and error with <code>aria-describedby</code>; keep the error text next to the field too.</li>
+                <li>Group related fields in a <code>fieldset</code> with a <code>legend</code>.</li>
+              </ul>
+            </div>
+            <div class="code" style="margin-top:18px">
+              <div class="code-head"><span>nds-form-field.html</span><button class="copy-btn" type="button" data-copy="fp-field">Copy</button></div>
+              <pre id="fp-field"><code><span class="c-tag">&lt;div</span> <span class="c-attr">class</span>=<span class="c-str">"nds-form-field nds-form-field--error"</span><span class="c-tag">&gt;</span>
+  <span class="c-tag">&lt;label</span> <span class="c-attr">class</span>=<span class="c-str">"nds-label"</span> <span class="c-attr">for</span>=<span class="c-str">"email"</span><span class="c-tag">&gt;</span>Email (required)<span class="c-tag">&lt;/label&gt;</span>
+  <span class="c-tag">&lt;p</span> <span class="c-attr">class</span>=<span class="c-str">"nds-hint"</span> <span class="c-attr">id</span>=<span class="c-str">"email-hint"</span><span class="c-tag">&gt;</span>We only use it to reply.<span class="c-tag">&lt;/p&gt;</span>
+  <span class="c-tag">&lt;p</span> <span class="c-attr">class</span>=<span class="c-str">"nds-error"</span> <span class="c-attr">id</span>=<span class="c-str">"email-error"</span><span class="c-tag">&gt;</span>Enter an email like name@example.ng<span class="c-tag">&lt;/p&gt;</span>
+  <span class="c-tag">&lt;input</span> <span class="c-attr">class</span>=<span class="c-str">"nds-input"</span> <span class="c-attr">id</span>=<span class="c-str">"email"</span> <span class="c-attr">name</span>=<span class="c-str">"email"</span> <span class="c-attr">type</span>=<span class="c-str">"email"</span>
+         <span class="c-attr">aria-describedby</span>=<span class="c-str">"email-hint email-error"</span> <span class="c-attr">autocomplete</span>=<span class="c-str">"email"</span><span class="c-tag">&gt;</span>
+<span class="c-tag">&lt;/div&gt;</span></code></pre>
+            </div>
+          </section>
+
+          <section id="error-summary" style="padding-bottom:34px;border-bottom:1px solid var(--line);margin-bottom:34px">
+            <div class="prose">
+              <h2>2 · Error summary</h2>
+              <p>When a form fails, put a summary at the top of the main content, move focus to it, and link each message to its field. Someone using a screen reader should hear the whole problem in one place; someone sighted should see it without scrolling back through the form.</p>
+              <ul>
+                <li>Appears after submit, never on first load.</li>
+                <li>Receives focus (<code>tabindex="-1"</code>) so the announcement happens.</li>
+                <li>Each link jumps to the field and the field repeats the message.</li>
+              </ul>
+            </div>
+            <div class="code" style="margin-top:18px">
+              <div class="code-head"><span>nds-error-summary.html</span><button class="copy-btn" type="button" data-copy="fp-error">Copy</button></div>
+              <pre id="fp-error"><code><span class="c-tag">&lt;div</span> <span class="c-attr">class</span>=<span class="c-str">"nds-error-summary"</span> <span class="c-attr">role</span>=<span class="c-str">"alert"</span> <span class="c-attr">tabindex</span>=<span class="c-str">"-1"</span><span class="c-tag">&gt;</span>
+  <span class="c-tag">&lt;h2</span> <span class="c-attr">class</span>=<span class="c-str">"nds-error-summary__title"</span><span class="c-tag">&gt;</span>There is a problem<span class="c-tag">&lt;/h2&gt;</span>
+  <span class="c-tag">&lt;ul</span> <span class="c-attr">class</span>=<span class="c-str">"nds-error-summary__list"</span><span class="c-tag">&gt;</span>
+    <span class="c-tag">&lt;li&gt;&lt;a</span> <span class="c-attr">href</span>=<span class="c-str">"#email"</span><span class="c-tag">&gt;</span>Enter an email like name@example.ng<span class="c-tag">&lt;/a&gt;&lt;/li&gt;</span>
+    <span class="c-tag">&lt;li&gt;&lt;a</span> <span class="c-attr">href</span>=<span class="c-str">"#message"</span><span class="c-tag">&gt;</span>Enter your message<span class="c-tag">&lt;/a&gt;&lt;/li&gt;</span>
+  <span class="c-tag">&lt;/ul&gt;</span>
+<span class="c-tag">&lt;/div&gt;</span></code></pre>
+            </div>
+          </section>
+
+          <section id="skip-link" style="padding-bottom:34px;border-bottom:1px solid var(--line);margin-bottom:34px">
+            <div class="prose">
+              <h2>3 · Skip link</h2>
+              <p>A skip link is the first focusable element on every page. It is visually hidden until focused, then jumps past the navigation to the main content. On this site, try pressing Tab once.</p>
+              <ul>
+                <li>Target the main landmark, and give it <code>tabindex="-1"</code> if focus does not move reliably.</li>
+                <li>One skip link, plain words: "Skip to main content".</li>
+              </ul>
+            </div>
+            <div class="code" style="margin-top:18px">
+              <div class="code-head"><span>skip-link.html</span><button class="copy-btn" type="button" data-copy="fp-skip">Copy</button></div>
+              <pre id="fp-skip"><code><span class="c-tag">&lt;a</span> <span class="c-attr">class</span>=<span class="c-str">"nds-skip-link"</span> <span class="c-attr">href</span>=<span class="c-str">"#main"</span><span class="c-tag">&gt;</span>Skip to main content<span class="c-tag">&lt;/a&gt;</span>
+<span class="c-tag">&lt;header&gt;</span> ... <span class="c-tag">&lt;/header&gt;</span>
+<span class="c-tag">&lt;main</span> <span class="c-attr">id</span>=<span class="c-str">"main"</span> <span class="c-attr">tabindex</span>=<span class="c-str">"-1"</span><span class="c-tag">&gt;</span> ... <span class="c-tag">&lt;/main&gt;</span></code></pre>
+            </div>
+          </section>
+
+          <section id="masthead" style="padding-bottom:34px;border-bottom:1px solid var(--line);margin-bottom:34px">
+            <div class="prose">
+              <h2>4 · Masthead</h2>
+              <p>The official masthead identifies a real government body. If you are an agency: keep the official banner at the top of every template, serve it over HTTPS on a .gov.ng domain, and never bury it in a carousel. If you are <strong>not</strong> a government body - like this project - do not imitate it: an independent mark and a permanent independence line do the honest job.</p>
+              <ul>
+                <li>One banner, same position on every template.</li>
+                <li>HTTPS everywhere, with no mixed content, and a redirect from http.</li>
+                <li>The .gov.ng domain is the identity claim; a .com mirror should not be the canonical URL.</li>
+              </ul>
+            </div>
+            <div class="code" style="margin-top:18px">
+              <div class="code-head"><span>masthead.html</span><button class="copy-btn" type="button" data-copy="fp-masthead">Copy</button></div>
+              <pre id="fp-masthead"><code><span class="c-tag">&lt;header</span> <span class="c-attr">class</span>=<span class="c-str">"nds-masthead"</span> <span class="c-attr">role</span>=<span class="c-str">"banner"</span><span class="c-tag">&gt;</span>
+  <span class="c-tag">&lt;a</span> <span class="c-attr">href</span>=<span class="c-str">"https://education.gov.ng"</span> <span class="c-attr">class</span>=<span class="c-str">"nds-masthead__brand"</span><span class="c-tag">&gt;</span>
+    <span class="c-tag">&lt;img</span> <span class="c-attr">src</span>=<span class="c-str">"/brand/coat-of-arms.svg"</span> <span class="c-attr">alt</span>=<span class="c-str">""</span> <span class="c-attr">width</span>=<span class="c-str">"40"</span> <span class="c-attr">height</span>=<span class="c-str">"40"</span><span class="c-tag">&gt;</span>
+    <span class="c-tag">&lt;span&gt;</span>Federal Ministry of Education<span class="c-tag">&lt;/span&gt;</span>
+  <span class="c-tag">&lt;/a&gt;</span>
+<span class="c-tag">&lt;/header&gt;</span></code></pre>
+            </div>
+          </section>
+
+          <section id="image-alt" style="padding-bottom:34px;border-bottom:1px solid var(--line);margin-bottom:34px">
+            <div class="prose">
+              <h2>5 · Image alt</h2>
+              <p>Alt text is the image's job description, not its label. Decide why the image is there:</p>
+              <ul>
+                <li><strong>Informative:</strong> describe what it shows that matters: "Enrolment rose from 2019 to 2023".</li>
+                <li><strong>Decorative:</strong> <code>alt=""</code> - never the filename, never "image of".</li>
+                <li><strong>Linked image:</strong> name the destination: "Apply for admission".</li>
+                <li><strong>Chart:</strong> short alt plus a long description or a table nearby.</li>
+              </ul>
+            </div>
+            <div class="code" style="margin-top:18px">
+              <div class="code-head"><span>images.html</span><button class="copy-btn" type="button" data-copy="fp-alt">Copy</button></div>
+              <pre id="fp-alt"><code><span class="c-tag">&lt;img</span> <span class="c-attr">src</span>=<span class="c-str">"/charts/enrolment-2023.svg"</span>
+     <span class="c-attr">alt</span>=<span class="c-str">"Enrolment rose from 4.2m in 2019 to 5.1m in 2023"</span><span class="c-tag">&gt;</span>
+<span class="c-tag">&lt;a</span> <span class="c-attr">href</span>=<span class="c-str">"/admissions"</span><span class="c-tag">&gt;</span>
+  <span class="c-tag">&lt;img</span> <span class="c-attr">src</span>=<span class="c-str">"/icons/apply.svg"</span> <span class="c-attr">alt</span>=<span class="c-str">"Apply for admission"</span><span class="c-tag">&gt;</span>
+<span class="c-tag">&lt;/a&gt;</span>
+<span class="c-tag">&lt;img</span> <span class="c-attr">src</span>=<span class="c-str">"/patterns/rule.svg"</span> <span class="c-attr">alt</span>=<span class="c-str">""</span><span class="c-tag">&gt;</span> <span class="c-comment">&lt;!-- decorative --&gt;</span></code></pre>
+            </div>
+          </section>
+
+          <section id="plan" style="padding-bottom:34px;border-bottom:1px solid var(--line);margin-bottom:34px">
+            <div class="prose">
+              <h2>30/60/90-day plan</h2>
+              <p>Ordered by what removes the most harm per hour of work. Each window ends with a check you can re-run.</p>
+            </div>
+            <div class="plan" style="margin-top:20px">
+              <div class="plan-col plan-col--30">
+                <div class="plan-head"><b>30 days</b><span>Stop the bleeding</span></div>
+                <ul>
+                  <li>Remove the autoplaying hero video</li>
+                  <li>Add labels to the three search fields</li>
+                  <li>Add the skip link to every template</li>
+                  <li>Load Inter only, two weights</li>
+                  <li>One H1 per page; rewrite the admissions paragraph</li>
+                  <li>Re-run: axe-core + page weight</li>
+                </ul>
+              </div>
+              <div class="plan-col plan-col--60">
+                <div class="plan-head"><b>60 days</b><span>Make it a system</span></div>
+                <ul>
+                  <li>Error summary on every form</li>
+                  <li>Image-alt sweep across templates</li>
+                  <li>Fix contrast and visible focus</li>
+                  <li>Keyboard and 320 px reflow pass</li>
+                  <li>NDS form fields replace custom inputs</li>
+                  <li>Re-run: second full audit</li>
+                </ul>
+              </div>
+              <div class="plan-col plan-col--90">
+                <div class="plan-head"><b>90 days</b><span>Keep it fixed</span></div>
+                <ul>
+                  <li>NDS components across all templates</li>
+                  <li>Performance budget (700 KB) in CI</li>
+                  <li>Content style guide + newsroom training</li>
+                  <li>Owner matrix signed off</li>
+                  <li>Repeat audit and publish the result</li>
+                  <li>Re-run: third audit, public changelog</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section id="owners" style="padding-bottom:34px;border-bottom:1px solid var(--line);margin-bottom:34px">
+            <div class="prose">
+              <h2>Owner matrix</h2>
+              <p>A fix without an owner is a wish. One lead per workstream, with the others in support.</p>
+            </div>
+            <!-- impeccable-disable cramped-padding: table cells carry their own 13x20px inset inside the bordered scroll wrapper -->
+            <div class="table-wrap matrix" style="margin-top:20px">
+              <div class="table-scroll">
+                <table class="data">
+                  <thead>
+                    <tr><th>Workstream</th><th>Content</th><th>ICT</th><th>Design</th><th>Procurement</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Labels, errors, skip link</td><td>–</td><td><span class="owner">Lead</span></td><td>Support</td><td>–</td></tr>
+                    <tr><td>Page weight &amp; fonts</td><td>–</td><td><span class="owner">Lead</span></td><td>Support</td><td>Support</td></tr>
+                    <tr><td>Content rewrite</td><td><span class="owner">Lead</span></td><td>–</td><td>Support</td><td>–</td></tr>
+                    <tr><td>NDS adoption</td><td>Support</td><td>Support</td><td><span class="owner">Lead</span></td><td>–</td></tr>
+                    <tr><td>Masthead, HTTPS, domain</td><td>–</td><td><span class="owner">Lead</span></td><td>–</td><td>Support</td></tr>
+                    <tr><td>Repeat audit &amp; publication</td><td>Support</td><td>Support</td><td>Support</td><td>–</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section id="walkthrough">
+            <div class="prose">
+              <h2>20-minute walkthrough</h2>
+              <p>For the web or communications team. Screen-share the report, not the slide deck. The goal is one agreed owner and one agreed date by minute 20.</p>
+            </div>
+            <div class="agenda" style="margin-top:18px">
+              <div class="agenda-item"><span class="agenda-min">0-2</span><b>Context and independence</b><span class="agenda-tag">Who we are, who we are not</span></div>
+              <div class="agenda-item"><span class="agenda-min">2-6</span><b>The one-page scorecard, rule by rule</b><span class="agenda-tag">Read the RAG honestly</span></div>
+              <div class="agenda-item"><span class="agenda-min">6-10</span><b>Page weight and the speed trace</b><span class="agenda-tag">The 700 KB line, in context</span></div>
+              <div class="agenda-item"><span class="agenda-min">10-14</span><b>Top five fixes and the NDS snippets</b><span class="agenda-tag">What shipping looks like</span></div>
+              <div class="agenda-item"><span class="agenda-min">14-17</span><b>30/60/90 plan and owners</b><span class="agenda-tag">One lead per row</span></div>
+              <div class="agenda-item"><span class="agenda-min">17-20</span><b>Questions, next audit date, publication</b><span class="agenda-tag">Agree the follow-up</span></div>
+            </div>
+            <div class="callout" style="margin-top:22px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/></svg>
+              <span>Book the follow-up before you leave the room. The 30/60/90 plan only works if the 60-day audit is already on a calendar.</span>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="brand" href="index.html">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <rect class="bm-bg" width="32" height="32" rx="8"/>
+            <rect class="bm-bar" x="7" y="8" width="18" height="3.2" rx="1.6"/>
+            <path class="bm-check" d="M9.5 19.6l4 4L22.6 14"/>
+          </svg>
+          <span class="brand-word">Masthead <em>Check</em></span>
+        </a>
+        <p>An independent, open-source scorecard for Nigerian public websites. Inter plus one accent. No coat of arms, no official masthead.</p>
+      </div>
+      <div>
+        <h4>The product</h4>
+        <ul>
+          <li><a href="index.html#what">What we check</a></li>
+          <li><a href="scorecard.html">Sample scorecard</a></li>
+          <li><a href="fixpack.html">Fix pack</a></li>
+          <li><a href="dashboard.html">Aggregate dashboard</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>The project</h4>
+        <ul>
+          <li><a href="methodology.html">Methodology</a></li>
+          <li><a href="methodology.html#changelog">Changelog</a></li>
+          <li><a href="index.html#roadmap">Roadmap</a></li>
+          <li><a href="index.html#intake">Request an audit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:hello@mastheadcheck.ng">hello@mastheadcheck.ng</a></li>
+          <li><a href="mailto:corrections@mastheadcheck.ng">Corrections</a></li>
+          <li><a href="#">GitHub repository</a></li>
+          <li><a href="#">Press kit</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="indep-line">Independent · not affiliated with NITDA or the NDS team</span>
+      <span>© 2026 Masthead Check · MIT · Methodology v0.9</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

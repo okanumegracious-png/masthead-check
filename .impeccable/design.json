@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "world": "public-notice-wall",
+  "seed": "51836117a7dc8e90",
+  "mode": "persuade",
+  "fonts": {
+    "primary": "Inter",
+    "fallback": "\"Segoe UI\", system-ui, -apple-system, \"Helvetica Neue\", Arial, sans-serif",
+    "mono": "ui-monospace, \"Cascadia Code\", \"SF Mono\", Menlo, Consolas, monospace",
+    "weights": [400, 500, 600],
+    "source": "self-hosted woff2 (assets/fonts)"
+  },
+  "colors": {
+    "ink": "#16151a",
+    "ink2": "#3d3b45",
+    "muted": "#6b6875",
+    "faint": "#6e6b77",
+    "paper": "#ffffff",
+    "canvas": "#f7f6f2",
+    "canvas2": "#efede6",
+    "line": "#e3e0d8",
+    "lineStrong": "#c9c5ba",
+    "accent": "#3b2fe0",
+    "accentInk": "#2a20b8",
+    "accentTint": "#edebff",
+    "pass": "#177245",
+    "warn": "#a85a00",
+    "fail": "#b3261e",
+    "skip": "#6b6875",
+    "wall": "#e7e6ea",
+    "noticePaper": "#fbf9f2"
+  },
+  "type": {
+    "display": "clamp(38px, 5.2vw, 68px)",
+    "h2": "clamp(26px, 3vw, 36px)",
+    "h3": "17px",
+    "body": "16px",
+    "small": "14px",
+    "micro": "12px",
+    "lineHeight": 1.6,
+    "displayTracking": "-0.04em"
+  },
+  "space": {
+    "container": "1160px",
+    "gutter": "24px",
+    "section": "72px",
+    "noticeGap": "34px"
+  },
+  "radius": {
+    "card": "14px",
+    "small": "8px",
+    "pill": "999px"
+  },
+  "shadow": {
+    "notice": "inset 0 1px 0 rgba(255,255,255,.65), 0 2px 0 rgba(23,22,20,.04), 0 18px 32px -18px rgba(23,22,20,.38)",
+    "card": "0 1px 2px rgba(22,21,26,.05), 0 8px 24px -12px rgba(22,21,26,.12)"
+  },
+  "modes": {
+    "landing": "persuade",
+    "scorecard": "read",
+    "dashboard": "operate",
+    "fixpack": "read",
+    "methodology": "read"
+  }
+}

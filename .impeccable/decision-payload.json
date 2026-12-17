@@ -1,0 +1,181 @@
+{
+  "title": "Pick a look for Masthead Check",
+  "question": "The roll assigned Public Notice Wall. Keep it, take an alternate, or re-roll.",
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "Public Notice Wall",
+      "kicker": "THE ROLL",
+      "lineage": "Nigerian public notice boards and pasted agency circulars",
+      "thesis": "Every finding is posted in public, layered like a wall of notices.",
+      "palette": ["#ece6d6", "#171614", "#3b2fe0", "#f7f4ea"],
+      "materials": ["pasted paper", "staple holes", "torn edges"],
+      "viewport": "A layered notice wall: the audit summary as the freshest pasted sheet, section notices pinned around it.",
+      "risk": "Layered paper gets noisy fast; it needs ruthless alignment to stay readable.",
+      "raised": [
+        { "from": "architecture-places-azulejo-station-hall", "raise": "Panel sequence: the wall is read as framed notices in order, never a random collage." },
+        { "from": "metal-forging-patina-blacksmith-scale-shower", "raise": "Measured rows: one rule per row, figures in tabular numerals like chalk marks." },
+        { "from": "signals-instruments-vu-meter-bridge", "raise": "One instrument repeated: the same rule-meter on every card so sites compare at a glance." },
+        { "from": "posters-covers-sleeves-tropicalia-sleeve-collage", "raise": "Full-field commitment: the wall is the ground and the page, not a card floating on beige." },
+        { "from": "brand-identity-canon-single-hue-doll-program", "raise": "One accent owns whole regions: ultramarine is a field colour, never a sprinkle." }
+      ],
+      "wireframe": {
+        "cols": 12,
+        "rows": 10,
+        "regions": [
+          { "label": "notice strip", "x": 0, "y": 0, "w": 12, "h": 1, "accent": true },
+          { "label": "main pasted sheet", "x": 1, "y": 1, "w": 7, "h": 6 },
+          { "label": "side notices", "x": 8, "y": 1, "w": 4, "h": 6 },
+          { "label": "pinned rule notes", "x": 1, "y": 7, "w": 10, "h": 2 }
+        ]
+      }
+    },
+    {
+      "id": "model-pick",
+      "kind": "pick",
+      "label": "The Masthead",
+      "kicker": "IMPECCABLE'S PICK",
+      "lineage": "Nigerian newspaper nameplates and broadsheet front pages",
+      "thesis": "The scorecard as a front page: the verdict is the headline, the fixes are the columns.",
+      "palette": ["#f4f1e8", "#12110f", "#3b2fe0", "#b3261e"],
+      "materials": ["newsprint", "column rules", "halftone"],
+      "viewport": "A broadsheet front page with the wordmark as a nameplate and the RAG verdict as the lead headline.",
+      "risk": "It is the most resonant world here and also where most runs in this category land.",
+      "wireframe": {
+        "cols": 12,
+        "rows": 10,
+        "regions": [
+          { "label": "nameplate", "x": 0, "y": 0, "w": 12, "h": 2, "accent": true },
+          { "label": "lead headline", "x": 0, "y": 2, "w": 7, "h": 2 },
+          { "label": "verdict box", "x": 8, "y": 2, "w": 4, "h": 3 },
+          { "label": "story columns", "x": 0, "y": 4, "w": 7, "h": 5 },
+          { "label": "fix list", "x": 8, "y": 5, "w": 4, "h": 4 }
+        ]
+      }
+    },
+    {
+      "id": "challenger-zine",
+      "kind": "challenger",
+      "catalogId": "hand-drawn-zine-explainer",
+      "label": "Marker Zine",
+      "verdict": "competitive",
+      "lineage": "Photocopied explainer zines and marker diagrams",
+      "thesis": "The methodology as a friendly marker-drawn walkthrough.",
+      "palette": ["#f3ecd9", "#151412", "#e8b64c", "#d76a7a", "#4fa3a0"],
+      "materials": ["marker ink", "highlighter", "photocopy grain"],
+      "viewport": "A doodled diagram of the audit with highlighter swipes and margin notes.",
+      "case": "Excellent for explaining the method; loses on institutional weight for an audit record.",
+      "risk": "Charming can drift into unserious for a published scorecard.",
+      "hero": "https://impeccable.style/worlds/cards/hand-drawn-zine-explainer-hero.webp",
+      "wireframe": {
+        "cols": 12,
+        "rows": 10,
+        "regions": [
+          { "label": "marker title", "x": 1, "y": 0, "w": 10, "h": 1, "accent": true },
+          { "label": "doodled diagram", "x": 1, "y": 2, "w": 7, "h": 5 },
+          { "label": "margin notes", "x": 9, "y": 2, "w": 2, "h": 5 },
+          { "label": "comic panels", "x": 1, "y": 7, "w": 10, "h": 2 }
+        ]
+      }
+    },
+    {
+      "id": "challenger-azulejo",
+      "kind": "challenger",
+      "catalogId": "architecture-places-azulejo-station-hall",
+      "label": "Azulejo Hall",
+      "verdict": "declined",
+      "lineage": "Portuguese tin-glazed narrative tile halls",
+      "thesis": "Findings told as cobalt narrative panels in a tiled sequence.",
+      "palette": ["#1f3f8f", "#f4f1e6", "#c9a227"],
+      "materials": ["glazed tile", "cobalt wash"],
+      "viewport": "A tiled hall where each rule is a framed panel.",
+      "case": "Beautiful sequence logic; the visual home is not this audience's.",
+      "risk": "Reads as a Portuguese heritage reference, not a Nigerian public tool.",
+      "kept": "Panel-sequence discipline."
+    },
+    {
+      "id": "challenger-forge",
+      "kind": "challenger",
+      "catalogId": "metal-forging-patina-blacksmith-scale-shower",
+      "label": "Forge Bench",
+      "verdict": "declined",
+      "lineage": "Blacksmith forging and heat measurement",
+      "thesis": "Each audit blow lengthens the metal: heat, strike, measure.",
+      "palette": ["#141311", "#7a7a78", "#ff6a1f"],
+      "materials": ["forged steel", "scale", "ember"],
+      "viewport": "A forge bench with the workpiece graded from black to white heat.",
+      "case": "Strong measurement metaphor; a violent register for a calm audit.",
+      "risk": "The heat drama would swamp the findings.",
+      "kept": "Ruled measurement tables."
+    },
+    {
+      "id": "challenger-vu",
+      "kind": "challenger",
+      "catalogId": "signals-instruments-vu-meter-bridge",
+      "label": "Meter Bridge",
+      "verdict": "declined",
+      "lineage": "Analogue recording-console VU meters",
+      "thesis": "Ten needles leaning into the red on one downbeat.",
+      "palette": ["#efe6d2", "#171614", "#c8342b", "#8a6b4a"],
+      "materials": ["ivory meter faces", "glass", "walnut"],
+      "viewport": "A long bridge of identical meters, one per rule.",
+      "case": "Perfect comparability metaphor; audio-gear culture is niche here.",
+      "risk": "The instrument cosplay outruns the content.",
+      "kept": "Repeated-instrument comparability."
+    },
+    {
+      "id": "challenger-tropicalia",
+      "kind": "challenger",
+      "catalogId": "posters-covers-sleeves-tropicalia-sleeve-collage",
+      "label": "Tropic Collage",
+      "verdict": "declined",
+      "lineage": "Brazilian tropicália album sleeves",
+      "thesis": "Cut-out figures pasted at wrong scales among painted leaves.",
+      "palette": ["#2f7a3a", "#f2a93b", "#e2503a", "#f7e8c8"],
+      "materials": ["cut paper", "printed photo", "paint"],
+      "viewport": "A crowded pasted tableau with scattered concrete-poetry type.",
+      "case": "Fearless composition; chaotic for a document people must read.",
+      "risk": "Collage noise fights legibility of findings.",
+      "kept": "Full-field composition nerve."
+    },
+    {
+      "id": "challenger-doll",
+      "kind": "challenger",
+      "catalogId": "brand-identity-canon-single-hue-doll-program",
+      "label": "Single-Hue Program",
+      "verdict": "declined",
+      "lineage": "Toy-brand identity programs built on one licensed hue",
+      "thesis": "One saturated hue used for ground, type and product alike.",
+      "palette": ["#e6007e", "#ffffff", "#1a1a1a"],
+      "materials": ["gloss ink", "packaging board"],
+      "viewport": "The whole frame flooded in one hue with a swept script logotype.",
+      "case": "Total colour commitment; a toy register for an audit.",
+      "risk": "Undermines the seriousness of a published scorecard.",
+      "kept": "One accent at full commitment."
+    }
+  ],
+  "reroll": { "registers": ["safer", "bolder"] },
+  "buildPath": { "value": "code", "toggle": true },
+  "steer": true,
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "The usual",
+    "thesis": "Modern SaaS landing: centred headline, soft gradient, dashboard mockup, card grid.",
+    "palette": ["#ffffff", "#111827", "#2563eb"],
+    "materials": ["clean grid", "soft shadows"],
+    "viewport": "The arrangement a visitor expects, at full craft.",
+    "risk": "Indistinguishable from the competition by design.",
+    "wireframe": {
+      "cols": 12,
+      "rows": 10,
+      "regions": [
+        { "label": "nav", "x": 0, "y": 0, "w": 12, "h": 1 },
+        { "label": "centred headline", "x": 2, "y": 2, "w": 8, "h": 2, "accent": true },
+        { "label": "subcopy + ctas", "x": 3, "y": 4, "w": 6, "h": 2 },
+        { "label": "dashboard mockup", "x": 2, "y": 6, "w": 8, "h": 4 }
+      ]
+    }
+  }
+}
