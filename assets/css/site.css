@@ -2840,27 +2840,6 @@ table.data,
   }
 }
 
-.independence-grid {
-  display: grid;
-  grid-template-columns: 1fr 250px;
-  gap: 40px;
-  align-items: center;
-}
-.independence-grid .plate-emblem {
-  width: 100%;
-  height: auto;
-  opacity: 0.95;
-}
-@media (max-width: 720px) {
-  .independence-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-  .independence-grid .plate-emblem {
-    max-width: 220px;
-  }
-}
-
 /* Long unbreakable strings (emails, URLs) inside flex rows */
 .independence span {
   min-width: 0;
