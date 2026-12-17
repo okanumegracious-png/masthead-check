@@ -2348,6 +2348,10 @@ body.wall-page {
   color: var(--muted);
   margin-top: 2px;
 }
+.mini-sub--warn {
+  color: var(--warn);
+  font-weight: 600;
+}
 .mini-rules {
   list-style: none;
   margin: 12px 0 14px;
@@ -2630,6 +2634,19 @@ body.wall-page {
 .intake-side .small {
   margin-top: 16px;
 }
+.intake-address {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+.intake-address .btn {
+  min-height: 44px;
+}
+.intake-address + .small {
+  margin-top: 8px;
+}
 
 .notice--stamp-wide {
   padding: 44px 46px;
@@ -2685,6 +2702,196 @@ body.wall-page {
   .notice--stamp-wide .stamp--big {
     float: none;
     margin: 0 0 14px;
+  }
+}
+
+/* ---------- Live NDS check ---------- */
+.check-form {
+  margin-top: 24px;
+  max-width: 760px;
+}
+.check-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+}
+.check-hint {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.check-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  align-items: stretch;
+}
+.check-input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: 15px;
+  padding: 11px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.check-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.check-input[aria-invalid="true"] {
+  border-color: var(--fail);
+}
+.check-error {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--fail);
+  background: var(--fail-tint);
+  border: 1px solid #f0c9c6;
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+.check-submit {
+  flex-shrink: 0;
+}
+.check-submit[disabled] {
+  opacity: 0.65;
+  cursor: progress;
+}
+.check-result {
+  margin-top: 22px;
+}
+.check-loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+.check-spinner {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--line-strong);
+  border-top-color: var(--accent);
+  animation: check-spin 0.9s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes check-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .check-spinner {
+    animation: none;
+  }
+}
+.check-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+}
+.check-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.check-host {
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.check-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.check-layers {
+  list-style: none;
+  padding: 6px 20px;
+}
+.check-layer {
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--line);
+}
+.check-layer:last-child {
+  border-bottom: 0;
+}
+.check-layer-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+}
+.check-layer-name {
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.check-layer-detail {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.check-evidence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.check-evidence .chip {
+  font-size: 11px;
+  padding: 2px 8px;
+}
+.check-card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 18px;
+  padding: 14px 20px 18px;
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.check-not {
+  list-style: none;
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.check-not li {
+  padding-left: 14px;
+  position: relative;
+  margin-top: 2px;
+}
+.check-not li::before {
+  content: "–";
+  position: absolute;
+  left: 0;
+}
+.check-note {
+  margin-top: 16px;
+  max-width: 760px;
+}
+@media (max-width: 560px) {
+  .check-row {
+    flex-direction: column;
+  }
+  .check-submit {
+    justify-content: center;
+  }
+  .check-card-head,
+  .check-facts,
+  .check-layers,
+  .check-card-foot {
+    padding-inline: 16px;
   }
 }
 

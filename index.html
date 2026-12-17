@@ -10,7 +10,12 @@
 <meta property="og:title" content="Masthead Check - a citizen-first check on Nigeria's public websites" />
 <meta property="og:description" content="An independent, open-source scorecard for Nigerian public websites: the NDS rules, the 700 KB line, and a fix pack you can act on." />
 <meta property="og:url" content="https://okanumegracious-png.github.io/masthead-check/" />
-<meta name="twitter:card" content="summary" />
+<meta property="og:image" content="https://okanumegracious-png.github.io/masthead-check/assets/img/og-card.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Masthead Check notice card: a citizen-first check on Nigeria's public websites." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://okanumegracious-png.github.io/masthead-check/assets/img/og-card.png" />
 <meta name="twitter:title" content="Masthead Check - a citizen-first check on Nigeria's public websites" />
 <meta name="twitter:description" content="An independent, open-source scorecard for Nigerian public websites: the NDS rules, the 700 KB line, and a fix pack you can act on." />
 <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
@@ -92,13 +97,14 @@
       </article>
 
       <div class="wall-side">
-        <article class="notice notice--tilt-r notice--scorecard" aria-label="Sample scorecard summary">
+        <article class="notice notice--tilt-r notice--scorecard" aria-label="Synthetic sample scorecard summary">
           <div class="notice-head">
             <span class="notice-no">Posted: sample report</span>
-            <span class="chip chip--accent">Demo</span>
+            <span class="chip chip--accent">Synthetic sample</span>
           </div>
           <p class="mini-title">Federal Ministry of Education</p>
           <p class="mini-sub">Homepage · 16 Dec 2026 · v0.9</p>
+          <p class="mini-sub mini-sub--warn">Synthetic data - not the agency's real website.</p>
           <ul class="mini-rules">
             <li><span>Accessibility</span><span class="rag rag--fail">Fail</span></li>
             <li><span>Page weight</span><span class="rag rag--fail">2.61 MB</span></li>
@@ -128,6 +134,38 @@
         <span class="pinned-note pinned-note--c">30 / 60 / 90 follow-up</span>
         <span class="pinned-note pinned-note--d">Open source · MIT</span>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ LIVE NDS CHECK ============ -->
+  <section class="wall-section" id="check" aria-labelledby="check-title">
+    <div class="wrap">
+      <article class="notice notice--wide" data-check data-api="/api/check">
+        <span class="tape tape--tr" aria-hidden="true"></span>
+        <div class="notice-head">
+          <span class="notice-no">Live check · NDS adoption</span>
+          <span class="stamp" aria-hidden="true">Try it</span>
+        </div>
+        <h2 id="check-title">Check a website</h2>
+        <p class="lede">Paste a public address. We fetch that one page - politely, respecting robots.txt - and read its markup for the NDS layers: Inter, tokens, classes and components.</p>
+
+        <form class="check-form" novalidate>
+          <label class="check-label" for="check-url">Public website URL</label>
+          <p class="check-hint" id="check-hint">For example education.gov.ng. One page, no login needed.</p>
+          <div class="check-row">
+            <input class="check-input" id="check-url" name="url" type="url" inputmode="url" autocomplete="url" spellcheck="false" placeholder="https://agency.gov.ng" aria-describedby="check-hint check-error" required />
+            <button class="btn btn--primary check-submit" type="submit">
+              Check NDS adoption
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </button>
+          </div>
+          <p class="check-error" id="check-error" hidden></p>
+        </form>
+
+        <div class="check-result" id="check-result" role="status" aria-live="polite" hidden></div>
+
+        <p class="small check-note">A quick markup check, not the full audit: no JavaScript is run, and accessibility, speed and full page weight are not measured here. That is the <a href="scorecard.html">one-page scorecard</a>.</p>
+      </article>
     </div>
   </section>
 
@@ -412,6 +450,11 @@
               </a>
               <a class="btn btn--ghost" href="methodology.html">Read the runbook first</a>
             </div>
+            <p class="intake-address">
+              <span class="mono" id="intake-email">okanumegracious@gmail.com</span>
+              <button class="btn btn--ghost btn--sm" type="button" data-copy="intake-email">Copy address</button>
+            </p>
+            <p class="small">If your mail app doesn't open, copy the address and send the public URL to it.</p>
           </div>
           <div class="intake-side">
             <span class="notice-no">What to send</span>
@@ -492,5 +535,6 @@
 </footer>
 
 <script src="assets/js/site.js" defer></script>
+<script src="assets/js/check.js" defer></script>
 </body>
 </html>
