@@ -29,6 +29,7 @@ jobs:
           mkdir -p _site
           cp index.html scorecard.html fixpack.html dashboard.html methodology.html check.html _site/
           cp -r assets _site/assets
+          if [ -d data/audits ]; then mkdir -p _site/data && cp -r data/audits _site/data/audits; fi
           if [ -d data/checks ]; then mkdir -p _site/data && cp -r data/checks _site/data/checks; fi
 
       - name: Configure Pages
