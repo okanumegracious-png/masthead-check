@@ -19,7 +19,7 @@ Situation: someone opens a .gov.ng site on a phone, it is slow or hard to use, a
 
 ## Product Purpose
 
-An independent, open-source scorecard that tests public Nigerian government websites against the NDS's four published rules and turns the results into a prioritised, NDS-native fix pack. Success means an agency can act on a report in 30/60/90 days and a citizen can understand the verdict in one page.
+An independent public-interest observatory that publishes evidence about accessibility, performance, page weight, public security signals, NDS adoption and content quality across Nigerian public websites, then turns full-audit findings into prioritised, NDS-native fix packs. Success means an agency can act on a report in 30/60/90 days and a citizen can understand the verdict in one page.
 
 ## Positioning
 
@@ -35,7 +35,7 @@ Ops loop: intake form -> audit runbook -> two-person QA -> delivery -> 30/60/90 
 - Read-only, one page per site per run, respects robots.txt and rate limits, identifies itself.
 - Data is JSON in the repo; no database. Automation via GitHub Actions.
 - Roadmap: v1 (~2 weeks) 3 sites + scorecard + fix pack; v2 (~6 weeks) 10 sites + aggregate dashboard + one generic "apply for a service" workflow prototype in NDS components + content-operations playbook.
-- No backend exists in this static build; the aggregate dashboard remains synthetic demo data and must stay labelled as such. The sample scorecard holds the first real audit (MC-2026-015, NIMC homepage, 17 December 2026).
+- The public observatory is a static, registry-driven publication surface. Full audit records are indexed in `data/audits/index.json`; quick markup checks remain a separate dataset under `data/checks/`. The first real full audit is MC-2026-015 (NIMC homepage, 17 December 2026). No repeat full audits or verified trend periods are available yet, so no trend or agency ranking is published.
 
 ## Brand Commitments
 
@@ -51,7 +51,7 @@ Ops loop: intake form -> audit runbook -> two-person QA -> delivery -> 30/60/90 
 - Inter woff2 files in ../assets/.
 - One real audit exists: MC-2026-015, NIMC homepage, run 17 December 2026 (`data/audits/nimc-2026-12-17.json`), with the agency's right of reply open. Its report is the sample scorecard.
 - The aggregate dashboard (ten sites) is synthetic demo data and must stay labelled synthetic. No other audit results, agency responses, testimonials or field benchmarks exist yet.
-- This build's confirmed scope: the full public site (landing, sample scorecard, fix pack, aggregate dashboard, methodology/changelog); the landing offers both primary actions side by side; the sample scorecard is a real audit of a named agency's public homepage, with a plain cover note on review status and right of reply; the dashboard is synthetic and labelled.
+- This build's confirmed scope: the full public site (landing, sample scorecard, fix pack, aggregate dashboard, methodology/changelog); the landing offers both primary actions side by side; the sample scorecard is a real audit of a named agency's public homepage, with a plain cover note on review status and right of reply; the observatory reports only published evidence and labels coverage limits.
 
 ## Product Principles
 
