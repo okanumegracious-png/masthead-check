@@ -17,7 +17,7 @@ A complete, static site (HTML + CSS + a small JS helper) for the Masthead Check 
 
 | Page | File | What it shows |
 |---|---|---|
-| Landing | `index.html` | The offer, why the tool is permissionless, what it checks, what you get, the run process, roadmap and intake |
+| Landing | `index.html` | Observatory positioning, first-audit evidence, measurement scope and quick-check entry point |
 | Sample scorecard | `scorecard.html` | A real one-page audit report (NIMC homepage, 17 December 2026) with RAG verdicts, a 700 KB page-weight chart and the top five fixes with NDS snippets |
 | Fix pack | `fixpack.html` | NDS-native guidance (form field, error summary, skip link, masthead, image alt), a 30/60/90-day plan, owner matrix and 20-minute walkthrough; companion to the NIMC report |
 | Public observatory | `dashboard.html` | Published full audits and quick markup checks, searchable registry, evidence summaries and explicit trend coverage limits |
@@ -95,12 +95,13 @@ The **public observatory** is driven by `data/audits/index.json` and the publish
 
 ## Design
 
-The visual system is documented in `DESIGN.md`: a Public Notice Wall world for the landing page, Inter plus one ultramarine accent, and a permanent independence line. No coat of arms, no official masthead, no flag kitsch.
+The visual system is documented in `DESIGN.md`: a civic-observatory interface, evidence-first layouts, restrained forest-green accents and a permanent independence line. No coat of arms, no official masthead, no flag kitsch.
 
-## Roadmap
+## Current coverage and roadmap
 
-- **v1 (~2 weeks):** audit 3 sites, one-page scorecard, NDS-native fix pack.
-- **v2 (~6 weeks):** 10 sites, aggregate dashboard, one generic "apply for a service" workflow prototype built entirely from NDS components, content-operations playbook.
+- Current published record: one full NIMC audit and two quick markup checks.
+- Next: establish a repeat-audit schedule, store comparable snapshots, and publish verified change over time.
+- Then: broaden agency coverage, add transparent filters and agency response tracking, and expand remediation guidance.
 
 ## License
 
