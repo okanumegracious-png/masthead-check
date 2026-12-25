@@ -1,8 +1,10 @@
 # Masthead Check
 
-**An independent observatory for Nigeria's public digital quality.**
+**Nigeria's independent public-sector digital quality observatory.**
 
-An independent, open-source observatory that publishes evidence about accessibility, performance, page weight, public security signals, NDS adoption and content quality across Nigerian public websites.
+Masthead Check is an independent, open-source, public-interest observatory documenting the quality of Nigeria's public digital services. It publishes evidence-led assessments, tracks repeat observations where comparable data exists, explains measurement limits and identifies practical opportunities to improve the services people rely on.
+
+Website checks and audits are methods the observatory uses; they are not the project's identity. The long-term purpose is to build a transparent public record of public digital service quality and progress.
 
 > Independent · not affiliated with NITDA or the NDS team.
 
@@ -13,7 +15,7 @@ An independent, open-source observatory that publishes evidence about accessibil
 
 ## What is in this repo
 
-A complete, static site (HTML + CSS + a small JS helper) for the Masthead Check project:
+A public-facing observatory site and its assessment tools (HTML, CSS and JavaScript). The website presents the public record, methodology, institutional assessments and remediation guidance. The quick-check workflow is one input into that wider observatory—not a substitute for a full assessment or a measure of the entire public sector.
 
 | Page | File | What it shows |
 |---|---|---|
@@ -85,7 +87,7 @@ The **sample scorecard is real**: audit MC-2026-015 on the NIMC homepage (`https
 
 The **public observatory** is driven by `data/audits/index.json` and the published quick-check index. It currently contains one full audit and two quick markup checks. It does not publish comparative rankings or time trends until there are enough comparable repeat audits.
 
-## How the real product works (summary)
+## How the observatory works (summary)
 
 - Reads only public pages: no logins, no private data, no vulnerability scanning, no government access, no procurement.
 - Respects robots.txt and rate limits, identifies itself, checks one page per site per run.
@@ -97,7 +99,7 @@ The **public observatory** is driven by `data/audits/index.json` and the publish
 
 The visual system is documented in `DESIGN.md`: a civic-observatory interface, evidence-first layouts, restrained forest-green accents and a permanent independence line. No coat of arms, no official masthead, no flag kitsch.
 
-## Current coverage and roadmap
+## Current published record and roadmap
 
 - Current published record: one full NIMC audit and two quick markup checks.
 - Next: establish a repeat-audit schedule, store comparable snapshots, and publish verified change over time.
