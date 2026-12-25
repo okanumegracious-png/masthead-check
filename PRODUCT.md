@@ -50,8 +50,8 @@ Ops loop: intake form -> audit runbook -> two-person QA -> delivery -> 30/60/90 
 - The concept brief (this request).
 - Inter woff2 files in ../assets/.
 - One real audit exists: MC-2026-015, NIMC homepage, run 17 December 2026 (`data/audits/nimc-2026-12-17.json`), with the agency's right of reply open. Its report is the sample scorecard.
-- The aggregate dashboard (ten sites) is synthetic demo data and must stay labelled synthetic. No other audit results, agency responses, testimonials or field benchmarks exist yet.
-- This build's confirmed scope: the full public site (landing, sample scorecard, fix pack, aggregate dashboard, methodology/changelog); the landing offers both primary actions side by side; the sample scorecard is a real audit of a named agency's public homepage, with a plain cover note on review status and right of reply; the observatory reports only published evidence and labels coverage limits.
+- The earlier ten-site aggregate dashboard was synthetic and is no longer used for public comparisons. The current observatory lists one full audit and two quick markup checks; no agency responses, testimonials or field benchmarks are yet published.
+- This build's confirmed scope: the full public site (observatory landing, published-audit registry, sample scorecard, fix pack, methodology/changelog); the landing offers both primary actions side by side; the sample scorecard is a real audit of a named agency's public homepage, with a plain cover note on review status and right of reply; the observatory reports only published evidence and labels coverage limits.
 
 ## Product Principles
 
