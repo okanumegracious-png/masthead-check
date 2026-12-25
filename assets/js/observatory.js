@@ -19,7 +19,7 @@ Promise.all([
 ]).then(function(result){
  var registry=result[0];audits=Array.isArray(registry.full_audits)?registry.full_audits:[];
  renderAudits();renderQuickChecks(Array.isArray(result[1])?result[1]:[]);
- var metrics=document.getElementById("obs-metrics");
+ var metrics=document.getElementById("obs-metrics")||document.getElementById("overview-metrics");
  if(metrics){var repeats=audits.length-new Set(audits.map(function(a){return a.agency+"|"+a.url})).size;metrics.innerHTML='<div class="obs-metric"><strong>'+audits.length+'</strong><span>Full audits published</span></div><div class="obs-metric"><strong>'+result[1].length+'</strong><span>Quick checks published</span></div><div class="obs-metric"><strong>'+repeats+'</strong><span>Repeat full audits</span></div><div class="obs-metric"><strong>0</strong><span>Comparable trend periods</span></div>'}
 }).catch(function(){renderAudits()});
 if(search)search.addEventListener("input",renderAudits);if(outcome)outcome.addEventListener("change",renderAudits);
