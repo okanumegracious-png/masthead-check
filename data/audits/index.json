@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-25",
+  "coverage_note": "Early public record; not a representative census of Nigerian government websites. Full audits and quick markup checks are different datasets.",
+  "full_audits": [
+    {
+      "id": "MC-2026-015",
+      "agency": "National Identity Management Commission",
+      "url": "https://nimc.gov.ng/",
+      "page": "Homepage",
+      "date": "2026-12-17",
+      "methodology": "1.0",
+      "data": "nimc-2026-12-17.json",
+      "report": "scorecard.html",
+      "synthetic": false,
+      "right_of_reply": "open",
+      "verdict": {
+        "pass": 0,
+        "warn": 1,
+        "fail": 5,
+        "skip": 0
+      },
+      "page_weight_kib": 10923,
+      "lighthouse_performance": 34,
+      "lcp_seconds": 5.52
+    }
+  ],
+  "quick_checks_index": "../checks/index.json",
+  "trend_policy": "Publish a trend only for repeat audits of the same institution and page with comparable settings and methodology. Never derive a trend from unrelated quick checks or synthetic data."
+}
