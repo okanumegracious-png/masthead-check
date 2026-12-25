@@ -137,3 +137,20 @@ a{color:var(--accent-ink)}
 
 /* Stable-width digits for the homepage count-up metrics. */
 #overview-metrics .obs-metric strong{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;}
+
+/* Evidence-first finding records on published scorecards */
+.evidence-records{margin-top:34px}
+.evidence-records__notice{display:grid;gap:7px;padding:15px 17px;border:1px solid var(--line-strong);border-left:4px solid var(--accent);border-radius:8px;background:#fff;color:var(--ink-2);font-size:12px}
+.evidence-records__notice a{font-weight:700;width:fit-content}
+.finding-record{margin-top:16px;padding:20px 22px;background:#fff;border:1px solid var(--line);border-radius:11px;scroll-margin-top:24px}
+.finding-record__head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.finding-record__head h3{font-size:17px;line-height:1.35;letter-spacing:-.02em;margin-top:4px}
+.finding-record__eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);font-weight:700}
+.finding-record__facts{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin:0}
+.finding-record__facts>div{padding:13px 0;border-bottom:1px solid var(--line);min-width:0}
+.finding-record__facts>div:last-child{border-bottom:0}
+.finding-record__facts dt{font-size:10px;text-transform:uppercase;letter-spacing:.075em;font-weight:700;color:var(--muted);margin-bottom:5px}
+.finding-record__facts dd{margin:0;font-size:12px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
+.finding-record__facts code{font-size:11px;background:var(--canvas-2);padding:1px 4px;border-radius:3px}
+@media(max-width:700px){.finding-record{padding:17px}.finding-record__facts{grid-template-columns:1fr}.finding-record__facts>div{padding:11px 0}.finding-record__head{gap:10px}.finding-record__head h3{font-size:15px}}
+@media print{.finding-record,.evidence-records__notice{break-inside:avoid;box-shadow:none}.finding-record__facts{grid-template-columns:1fr 1fr}}
