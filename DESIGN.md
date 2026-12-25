@@ -2,7 +2,7 @@
 
 <!-- Development document. Not shipped to the browser. -->
 
-World: **Public Notice Wall** - the landing surface is a wall of pasted public notices, read in order, with the audit posted in public. Interior pages (reports, dashboard, fix pack, methodology) are reading and operating surfaces: the same paper-and-ink material, quieter.
+World: **Civic observatory** - a calm, evidence-led research interface with clear data hierarchy, readable report surfaces, transparent coverage notes and restrained green accents. The interface should feel like a public-interest data publication, not a pasted notice wall or generic SaaS admin.
 
 ## Direction contract (record)
 
