@@ -11,6 +11,8 @@ fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
 for (const page of pages) fs.copyFileSync(path.join(root, page), path.join(out, page));
 fs.cpSync(path.join(root, "assets"), path.join(out, "assets"), { recursive: true });
-const results = path.join(root, "data", "checks");
-if (fs.existsSync(results)) fs.cpSync(results, path.join(out, "data", "checks"), { recursive: true });
+for (const dataset of ["data/audits", "data/checks"]) {
+  const src = path.join(root, dataset);
+  if (fs.existsSync(src)) fs.cpSync(src, path.join(out, dataset), { recursive: true });
+}
 console.log("Built dist/ with " + pages.length + " pages and assets.");

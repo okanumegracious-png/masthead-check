@@ -1,0 +1,8 @@
+# Static site on Cloudflare Workers (static assets).
+# The live check API stays in wrangler.toml (worker masthead-check-api).
+# Deploy: node scripts/build-site.js && npx wrangler deploy -c wrangler.site.toml
+name = "masthead-check"
+compatibility_date = "2026-01-01"
+
+[assets]
+directory = "./dist"

@@ -8,7 +8,8 @@ Website checks and audits are methods the observatory uses; they are not the pro
 
 > Independent · not affiliated with NITDA or the NDS team.
 
-- **Live site:** <https://okanumegracious-png.github.io/masthead-check/>
+- **Live site (Cloudflare):** <https://masthead-check.masthead-check.workers.dev/>
+- **GitHub Pages mirror:** <https://okanumegracious-png.github.io/masthead-check/>
 - **Built by:** [thatguygracious](https://github.com/okanumegracious-png) · <okanumegracious@gmail.com>
 
 ---
@@ -39,6 +40,7 @@ data/audits/nimc-2026-12-17.json  Audit record behind the real sample scorecard 
 data/checks/               Live-check results committed by the audit workflow
 server/                    Check core shared by every adapter (detection, robots, pipeline)
 worker/index.js            Cloudflare Worker adapter (+ wrangler.toml)
+wrangler.site.toml         Cloudflare static-assets deploy config (the production site)
 api/check.js               Vercel adapter
 netlify/functions/check.js  Netlify adapter
 scripts/                   Site build and the GitHub issue audit runner
@@ -52,7 +54,7 @@ LICENSE                    MIT
 
 ## Viewing it
 
-Live: <https://masthead-check.netlify.app/>
+Live: <https://masthead-check.masthead-check.workers.dev/>
 
 Locally, open `index.html` in a browser, or serve the folder for a faithful test (fonts and relative paths):
 
@@ -64,10 +66,16 @@ The scorecard is print-ready: use **Print / save PDF** on the page for an A4 PDF
 
 ## Deploying
 
-Every push to `main` deploys the site with GitHub Actions. Pages must be enabled once:
-**Settings → Pages → Build and deployment → Source: GitHub Actions**.
+Production runs on **Cloudflare Workers static assets** (`wrangler.site.toml`, worker `masthead-check`) at <https://masthead-check.masthead-check.workers.dev/>. Build the public site into `dist/` and deploy:
 
-The same site also deploys to Netlify (`netlify.toml` builds `dist/` and ships the function): <https://masthead-check.netlify.app/>.
+```sh
+node scripts/build-site.js
+npx wrangler deploy -c wrangler.site.toml
+```
+
+The live check API is a separate Cloudflare Worker (`masthead-check-api`, `wrangler.toml`): `npx wrangler deploy` from the repo root. The site's landing page points `data-api` at `https://masthead-check-api.masthead-check.workers.dev/api/check`.
+
+Every push to `main` also deploys a mirror to GitHub Pages with GitHub Actions (the build there copies the same pages, assets and `data/` registries).
 
 ## The live check
 
