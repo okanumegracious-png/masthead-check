@@ -173,6 +173,93 @@
             </div>
           </div>
 
+          <section class="report-section evidence-records" aria-labelledby="evidence-records-title">
+            <h2 id="evidence-records-title">Finding records: evidence, impact and reproduction</h2>
+            <p class="sec-sub">Each result below records the page and check examined, the observation, its public evidence, the likely citizen impact, and the limits of the conclusion. These are historical findings from the 17 December 2026 run, not claims about the site's current state.</p>
+            <div class="evidence-records__notice">
+              <strong>Evidence availability:</strong> The source record preserves the measurements and inspection notes as JSON. No screenshots, HAR file or raw Lighthouse HTML report were archived with this run. We identify that gap rather than presenting screenshots or raw traces that do not exist.
+              <a href="data/audits/nimc-2026-12-17.json">Open the source audit record (JSON)</a>.
+            </div>
+
+            <article class="finding-record" id="finding-accessibility">
+              <div class="finding-record__head"><div><span class="finding-record__eyebrow">Finding 01 · Accessibility</span><h3>Some controls lack accessible names and sufficient target size</h3></div><span class="status-tile status-tile--fail">Fail</span></div>
+              <dl class="finding-record__facts">
+                <div><dt>What was tested</dt><dd>The NIMC homepage at <a href="https://nimc.gov.ng/">https://nimc.gov.ng/</a>, using the Lighthouse accessibility category (axe-core) plus a documented live-DOM inspection of form labels, skip link, images, headings, landmarks and language.</dd></div>
+                <div><dt>What was observed</dt><dd>Lighthouse accessibility score 85; 17 buttons without accessible names, 10 colour-contrast violations and 16 targets below 24 × 24 CSS pixels. Manual inspection also found an unlabelled search field and no skip link. All 35 inspected images had an alt attribute.</dd></div>
+                <div><dt>Evidence</dt><dd><a href="data/audits/nimc-2026-12-17.json">Source record</a> → <code>rules[0]</code> (axe counts, contrast examples and manual notes). The record does not contain element-level screenshots or a saved axe report.</dd></div>
+                <div><dt>Why it matters</dt><dd>People using screen readers may not know what an unnamed control does. Low-contrast text can be difficult to read, and small targets can be difficult to activate, especially on touch devices. The missing skip link adds friction for keyboard users navigating repeated page content.</dd></div>
+                <div><dt>Assessment date</dt><dd>17 December 2026; manual inspection and Lighthouse run recorded for the homepage.</dd></div>
+                <div><dt>How to reproduce</dt><dd>Open the homepage; run Lighthouse 13.9.0 with the recorded mobile configuration and inspect its Accessibility results. Separately inspect the search input's associated label and accessible name, locate a skip link, review the reported contrast pairs, and measure the carousel controls' CSS hit areas. Compare counts only when the page version and test configuration match.</dd></div>
+                <div><dt>Limitations</dt><dd>A full keyboard-only journey and screen-reader evaluation were not performed. Automated checks cover only a subset of accessibility barriers. Five unnamed hidden inputs were attributed to the Google Translate widget, not NIMC forms. The historical DOM and element-level screenshots were not archived, so today's live page may differ.</dd></div>
+              </dl>
+            </article>
+
+            <article class="finding-record" id="finding-page-weight">
+              <div class="finding-record__head"><div><span class="finding-record__eyebrow">Finding 02 · Page weight</span><h3>The homepage transferred substantially more data than the published threshold</h3></div><span class="status-tile status-tile--fail">Fail</span></div>
+              <dl class="finding-record__facts">
+                <div><dt>What was tested</dt><dd>Compressed transfer for the single public homepage, <a href="https://nimc.gov.ng/">https://nimc.gov.ng/</a>, during the recorded Lighthouse mobile run. The published threshold is 700 KB.</dd></div>
+                <div><dt>What was observed</dt><dd>11,185,645 bytes (10,923 KiB) across 137 requests, approximately 15.6 times the 700 KB threshold. Images accounted for 6,960 KB and JavaScript for 2,874 KB in the recorded breakdown.</dd></div>
+                <div><dt>Evidence</dt><dd><a href="data/audits/nimc-2026-12-17.json">Source record</a> → <code>rules[1]</code>, including total bytes, request count, asset categories and the heaviest-asset list.</dd></div>
+                <div><dt>Why it matters</dt><dd>Large transfers can consume more mobile data and take longer to download, creating an additional cost and access barrier for people using limited or slower connections.</dd></div>
+                <div><dt>Assessment date</dt><dd>17 December 2026; one homepage transfer measurement.</dd></div>
+                <div><dt>How to reproduce</dt><dd>Load the homepage in a clean browser session with the recorded mobile Lighthouse configuration. Inspect the network/transfer summary, count requests and compare compressed transferred bytes with the 700 KB threshold. Preserve the browser version, cache state and throttling settings with any repeat result.</dd></div>
+                <div><dt>Limitations</dt><dd>This is one page and one lab run, not a measurement of the whole NIMC website or typical monthly data use. Transfer totals can change with cache state, third-party services, page content and network conditions. A HAR file was not archived for this historical run.</dd></div>
+              </dl>
+            </article>
+
+            <article class="finding-record" id="finding-speed">
+              <div class="finding-record__head"><div><span class="finding-record__eyebrow">Finding 03 · Performance</span><h3>The recorded mobile lab trace exceeded the Largest Contentful Paint failure line</h3></div><span class="status-tile status-tile--fail">Fail</span></div>
+              <dl class="finding-record__facts">
+                <div><dt>What was tested</dt><dd>The NIMC homepage using Lighthouse 13.9.0, mobile form factor and simulated Regular 3G: 300 ms RTT, 360 Kbps download, 400 Kbps upload and 2× CPU slowdown.</dd></div>
+                <div><dt>What was observed</dt><dd>LCP 5.52 s against the 4 s fail line; Lighthouse performance score 34, CLS 0.217 and total blocking time 590 ms. Field data was not measured.</dd></div>
+                <div><dt>Evidence</dt><dd><a href="data/audits/nimc-2026-12-17.json">Source record</a> → <code>tools</code> and <code>rules[2]</code>. The record also notes a separate default Slow 4G trace with LCP 2.33 s; the Regular 3G result is the published profile.</dd></div>
+                <div><dt>Why it matters</dt><dd>Under constrained network and device conditions, a slow main-content render can delay people reaching identity information or starting a task. Layout shifts can also cause users to lose their place or activate the wrong control.</dd></div>
+                <div><dt>Assessment date</dt><dd>17 December 2026; simulated lab measurement, not field observation.</dd></div>
+                <div><dt>How to reproduce</dt><dd>Run Lighthouse 13.9.0 against the homepage in mobile mode with the recorded Regular 3G throttling and CPU slowdown. Record LCP, CLS, total blocking time and performance score. Keep the exact profile and run conditions alongside any comparison.</dd></div>
+                <div><dt>Limitations</dt><dd>These are synthetic lab results, not real-user monitoring or a statement about every visitor's experience. No field data was collected. A single run is sensitive to third-party resources and transient network/server conditions; the raw trace was not archived.</dd></div>
+              </dl>
+            </article>
+
+            <article class="finding-record" id="finding-masthead">
+              <div class="finding-record__head"><div><span class="finding-record__eyebrow">Finding 04 · Official masthead</span><h3>The official masthead was not detected at the top of the homepage</h3></div><span class="status-tile status-tile--fail">Fail</span></div>
+              <dl class="finding-record__facts">
+                <div><dt>What was tested</dt><dd>The rendered top-level layout of <a href="https://nimc.gov.ng/">https://nimc.gov.ng/</a>, including header imagery, image alternative text and the location of the Nigeria Coat of Arms; HTTPS and the .gov.ng domain were also checked.</dd></div>
+                <div><dt>What was observed</dt><dd>The agency logo appeared in the header, while the Coat of Arms was observed in the footer approximately 5,928 px below the top. HTTPS and the .gov.ng domain indicators passed.</dd></div>
+                <div><dt>Evidence</dt><dd><a href="data/audits/nimc-2026-12-17.json">Source record</a> → <code>rules[3]</code>. The recorded evidence is a DOM/position observation; no screenshot was retained.</dd></div>
+                <div><dt>Why it matters</dt><dd>A consistent official masthead can help citizens recognise the government context of a service and orient themselves before interacting with it. This finding concerns the published masthead criterion, not proof that the site is fraudulent or unofficial.</dd></div>
+                <div><dt>Assessment date</dt><dd>17 December 2026; live-browser inspection of the homepage.</dd></div>
+                <div><dt>How to reproduce</dt><dd>Open the homepage and inspect the first visible page region and rendered DOM. Identify the agency header and any national masthead/banner; locate the Coat of Arms image and record its position relative to the document top. Check HTTPS and the hostname independently.</dd></div>
+                <div><dt>Limitations</dt><dd>This is a page-layout and markup observation against Masthead Check's interpretation of the published criterion. It does not assess every NIMC page, the legal status of the domain, or users' actual trust. The page may have changed since the assessment.</dd></div>
+              </dl>
+            </article>
+
+            <article class="finding-record" id="finding-nds">
+              <div class="finding-record__head"><div><span class="finding-record__eyebrow">Finding 05 · NDS adoption</span><h3>No Nigerian Design System implementation markers were detected in the delivered markup</h3></div><span class="status-tile status-tile--fail">Fail</span></div>
+              <dl class="finding-record__facts">
+                <div><dt>What was tested</dt><dd>Delivered homepage markup and referenced assets for the presence of the Inter font, NDS classes/tokens and NDS component assets.</dd></div>
+                <div><dt>What was observed</dt><dd>No Inter font, NDS classes or NDS assets were detected. The recorded font stack included Instrument Sans, Google Sans and Arial.</dd></div>
+                <div><dt>Evidence</dt><dd><a href="data/audits/nimc-2026-12-17.json">Source record</a> → <code>rules[4]</code>, including detected fonts and marker counts.</dd></div>
+                <div><dt>Why it matters</dt><dd>Consistent design-system implementation can support more coherent patterns across public services. This signal helps describe implementation evidence; it does not by itself establish whether a page is usable, accessible or visually consistent.</dd></div>
+                <div><dt>Assessment date</dt><dd>17 December 2026; one delivered-markup inspection.</dd></div>
+                <div><dt>How to reproduce</dt><dd>Inspect the delivered HTML, loaded stylesheets, font declarations and component assets for the documented NDS markers. Record the exact marker definitions and versions used before comparing a later run.</dd></div>
+                <div><dt>Limitations</dt><dd>This is markup-based detection. A visually similar implementation without detectable NDS code is not counted as adoption, while detection alone does not prove correct or complete use. The NDS had launched in December 2026; this is a baseline observation, not a judgement about the team's prior design decisions.</dd></div>
+              </dl>
+            </article>
+
+            <article class="finding-record" id="finding-content">
+              <div class="finding-record__head"><div><span class="finding-record__eyebrow">Finding 06 · Content</span><h3>The page opens with a press ticker and provides too little continuous prose for a readability score</h3></div><span class="status-tile status-tile--warn">Needs attention</span></div>
+              <dl class="finding-record__facts">
+                <div><dt>What was tested</dt><dd>The homepage title, meta description, H1, heading order and opening content structure, including the amount of continuous prose available for review.</dd></div>
+                <div><dt>What was observed</dt><dd>The title and meta description were present, one H1 was found and heading order passed. The page opened with an all-caps press ticker; the continuous-prose sample was under 150 words and mixed with headlines, so no readability score was assigned.</dd></div>
+                <div><dt>Evidence</dt><dd><a href="data/audits/nimc-2026-12-17.json">Source record</a> → <code>rules[5]</code>, including title, H1 and readability exclusion notes.</dd></div>
+                <div><dt>Why it matters</dt><dd>Citizens may need clear introductory explanations to understand which services are available and what action to take. A headline-heavy opening can make the main purpose harder to identify, although this observation does not prove that users failed to understand the page.</dd></div>
+                <div><dt>Assessment date</dt><dd>17 December 2026; content inspection of the homepage.</dd></div>
+                <div><dt>How to reproduce</dt><dd>Open the homepage and inspect its document title, meta description, H1 count and heading order. Separate continuous explanatory prose from navigation, tickers and news headlines; apply the published minimum sample rule before attempting a readability score.</dd></div>
+                <div><dt>Limitations</dt><dd>No readability score was calculated because the qualifying prose sample was too small and mixed with headlines. This is a structured content observation, not a user study, comprehension test or review of all NIMC service content.</dd></div>
+              </dl>
+            </article>
+          </section>
+
           <div class="report-section">
             <h2>Page weight against the 700 KB line</h2>
             <p class="sec-sub">Total transfer by asset type on the homepage. The rule says a page should stay under 700 KB; this one is 10,923 KiB. The 700 KB mark sits at 6.4% of the total.</p>
