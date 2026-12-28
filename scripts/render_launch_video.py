@@ -132,9 +132,11 @@ def main():
             for f in range(SCENE_FRAMES):
                 t = f / max(1, SCENE_FRAMES-1)
                 frame = render_frame(im, t, i)
-                if prev is not None and f < OVERLAP:
+                if i > 0 and f < OVERLAP:
                     alpha = (f + 1) / (OVERLAP + 1)
                     frame = cv2.addWeighted(prev, 1-alpha, frame, alpha, 0)
+                elif i > 0 and f < OVERLAP + 1:
+                    continue
                 proc.stdin.write(frame.tobytes())
                 prev = frame
         proc.stdin.close()
