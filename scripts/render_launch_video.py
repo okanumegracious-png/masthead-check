@@ -127,14 +127,12 @@ def main():
     ]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     try:
-        scene_frames = []
-        for i, im in enumerate(scenes):
-            scene_frames.append([render_frame(im, f / max(1, SCENE_FRAMES-1), i)
-                                 for f in range(SCENE_FRAMES)])
+        current = [render_frame(scenes[0], f / max(1, SCENE_FRAMES-1), 0)
+                   for f in range(SCENE_FRAMES)]
         # Crossfade 5 frames at each boundary while keeping the total at ~40 seconds.
-        for i in range(N - 1):
-            current = scene_frames[i]
-            following = scene_frames[i + 1]
+        for i in range(1, N):
+            following = [render_frame(scenes[i], f / max(1, SCENE_FRAMES-1), i)
+                         for f in range(SCENE_FRAMES)]
             for frame in current[:SCENE_FRAMES-OVERLAP]:
                 proc.stdin.write(frame.tobytes())
             for k in range(OVERLAP):
@@ -142,7 +140,8 @@ def main():
                 blended = cv2.addWeighted(current[SCENE_FRAMES-OVERLAP+k], 1-alpha,
                                           following[k], alpha, 0)
                 proc.stdin.write(blended.tobytes())
-        for frame in scene_frames[-1][OVERLAP:]:
+            current = following
+        for frame in current[OVERLAP:]:
             proc.stdin.write(frame.tobytes())
         proc.stdin.close()
         code = proc.wait()
