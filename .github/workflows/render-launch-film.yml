@@ -1,0 +1,40 @@
+name: Render Masthead Check launch film
+on:
+  push:
+    branches: [video/render-launch-film]
+    paths:
+      - "s*.png"
+      - "scripts/render_launch_video.py"
+      - ".github/workflows/render-launch-film.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out storyboard and source
+        uses: actions/checkout@v4
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install render dependencies
+        run: python -m pip install numpy opencv-python-headless
+      - name: Render 1080p launch film and original soundtrack
+        run: python scripts/render_launch_video.py
+      - name: Upload finished video and soundtrack
+        uses: actions/upload-artifact@v4
+        with:
+          name: masthead-check-launch-film
+          path: |
+            dist-video/masthead-check-launch-film.mp4
+            dist-video/masthead-check-original-soundtrack.wav
+          if-no-files-found: error
+          retention-days: 30
