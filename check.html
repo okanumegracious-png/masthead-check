@@ -165,7 +165,7 @@
     </div>
     <div class="footer-bottom">
       <span class="indep-line">Independent · not affiliated with NITDA or the NDS team · built by thatguygracious</span>
-      <span>© 2026 Masthead Check · MIT · Methodology v0.9</span>
+      <span>© <span data-current-year>2027</span> Masthead Check · MIT · Methodology v0.9</span>
     </div>
   </div>
 </footer>
@@ -230,5 +230,6 @@
       });
   })();
 </script>
+<script>document.querySelectorAll("[data-current-year]").forEach((node) => { node.textContent = String(new Date().getFullYear()); });</script>
 </body>
 </html>
